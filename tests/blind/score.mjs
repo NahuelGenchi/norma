@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
-import { scanPage } from './pairs.mjs';
+import { pageParts, scanPage } from './pairs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PAIRS_SCRIPT = join(HERE, 'pairs.mjs');
@@ -566,21 +566,21 @@ function selfTest() {
             }
         };
         walk(pageOne);
-        check('page has index.html and pictures', pageFiles.some((file) => file.endsWith('index.html')) && pageFiles.some((file) => /\.png$/.test(file)));
-        check('picture names are random', !pageFiles.some((file) => /view-one|view-two|shot/.test(file)));
-        const html = readFileSync(join(pageOne, 'index.html'), 'utf8').toLowerCase();
+        check('the page is one file', pageFiles.length === 1 && pageFiles[0].endsWith('index.html'), pageFiles.join(', '));
+        const { text, pictures } = pageParts(readFileSync(join(pageOne, 'index.html'), 'utf8'));
+        const html = text.toLowerCase();
+        check('every picture is inside the page', pictures.length === keyOne.pairs.reduce((sum, pair) => sum + 2 * pair.pictures, 0) && !/images\//.test(html), `${pictures.length}`);
         const badInHtml = forbidden.filter((word) => html.includes(word));
         check('page source has none of the forbidden words', badInHtml.length === 0, badInHtml.join(', '));
-        const badInNames = pageFiles.flatMap((file) => {
-            const rel = file.slice(pageOne.length + 1).toLowerCase();
-            return forbidden.filter((word) => rel.includes(word));
-        });
-        check('page file names have none of the forbidden words', badInNames.length === 0, badInNames.join(', '));
-        const badInPictures = pageFiles.filter((file) => /\.png$/.test(file)).flatMap((file) => {
-            const bytes = readFileSync(file).toString('latin1').toLowerCase();
+        const badInPictures = pictures.flatMap((picture) => {
+            const bytes = picture.toString('latin1').toLowerCase();
             return forbidden.filter((word) => bytes.includes(word));
         });
         check('picture metadata has none of the forbidden words', badInPictures.length === 0, badInPictures.join(', '));
+        const planted = join(root, 'planted');
+        mkdirSync(planted);
+        writeFileSync(join(planted, 'index.html'), `<img src="data:image/gif;base64,${Buffer.from('GIF89a made by maker-a').toString('base64')}">`);
+        check('scanPage finds a name planted in a picture', scanPage(planted, forbidden, []).join() === 'picture data: maker-a');
         check('scanPage finds no forbidden words', scanPage(pageOne, forbidden, []).length === 0, scanPage(pageOne, forbidden, []).join(', '));
         check('page has the three choices', html.includes('a is better') && html.includes('b is better') && html.includes("can't decide"));
         check('page has no outside addresses', !/https?:\/\//.test(html));

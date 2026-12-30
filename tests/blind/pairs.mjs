@@ -5,15 +5,15 @@
 //        --out PAGE_DIR --key KEY_FILE
 //
 // Each pair compares a norma result with the --against condition for one tool and
-// task. Pairs are shuffled, the side of each pair is random, and the page and its
-// pictures are named without tool, condition or task names. Only KEY_FILE records
-// which side is which. The page is one index.html with inline CSS and JS plus the
-// copied pictures, so it works when opened as a plain file with no server.
+// task. Pairs are shuffled, the side of each pair is random, and the page holds no
+// tool, condition or task names. Only KEY_FILE records which side is which. The page
+// is one index.html with its CSS, JS and pictures inside, so it works as a plain file
+// and in a viewer that opens only the page itself.
 // A pair where either side has no finished result or no pictures is left out and
 // reported without saying which side is missing.
 
 import { randomBytes, randomInt } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +29,7 @@ const USAGE = `Usage:
 Options:
   --results DIR    folder holding <tool>/<task>/<condition>/result.json builds
   --against NAME   none or frontend-design
-  --out PAGE_DIR   folder for index.html and the copied pictures
+  --out PAGE_DIR   folder for index.html, one file with every picture inside
   --key KEY_FILE   where the side key is saved; must be outside PAGE_DIR
   --help           show this message
 `;
@@ -132,7 +132,7 @@ function oneSentence(text) {
 }
 
 // ---------------------------------------------------------------------------
-// Pictures: copy with random names and without metadata
+// Pictures: placed inside the page, without names and metadata
 
 const PNG_SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const PNG_KEEP = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'bKGD', 'pHYs', 'sBIT']);
@@ -205,21 +205,11 @@ function stripPicture(buffer, ext) {
     return buffer;
 }
 
-function randomName(forbidden, ext) {
-    for (let attempt = 0; attempt < 50; attempt += 1) {
-        const name = randomBytes(12).toString('hex');
-        if (forbidden.some((word) => word && name.toLowerCase().includes(word.toLowerCase()))) continue;
-        return `${name}${ext}`;
-    }
-    throw new Error('could not make a random picture name');
-}
+const PICTURE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
 
-function copyPicture(source, imagesDir, forbidden) {
-    const ext = extname(source).toLowerCase().replace('.jpeg', '.jpg');
-    const name = randomName(forbidden, ext === '' ? '.png' : ext);
-    const raw = readFileSync(source);
-    writeFileSync(join(imagesDir, name), stripPicture(raw, ext));
-    return `images/${name}`;
+function pictureUri(source) {
+    const ext = extname(source).toLowerCase();
+    return `data:${PICTURE_TYPES[ext]};base64,${stripPicture(readFileSync(source), ext).toString('base64')}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -317,6 +307,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 12px 16px 40px; }
   line-height: 1.3;
   text-wrap: balance;
 }
+.how { margin: -8px 0 16px; max-width: 80ch; color: var(--muted); font-size: 15px; }
 .shots { display: grid; gap: 12px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .cell {
@@ -827,6 +818,7 @@ function renderPage(pageData, storageKey) {
   </header>
   <section id="pairView" aria-label="Compare two results">
     <h1 class="request" id="request"></h1>
+    <p class="how">The same job was done twice. Pick the one that looks better to you. The rows below show the same two results in other sizes, colors or languages.</p>
     <div class="shots" id="shots"></div>
     <div class="choices" role="group" aria-label="Which result is better?">
       <div class="choices-inner">
@@ -887,32 +879,27 @@ function readableBytes(buffer) {
     return Buffer.concat(parts);
 }
 
+const PICTURE_URI = /data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)/g;
+
+// Splits a page into its own text and the bytes of the pictures inside it.
+function pageParts(html) {
+    const pictures = [];
+    const text = html.replace(PICTURE_URI, (_, data) => { pictures.push(Buffer.from(data, 'base64')); return ''; });
+    return { text, pictures };
+}
+
 function scanPage(pageDir, words, requestSummaries = []) {
     const found = [];
-    const index = join(pageDir, 'index.html');
-    let html = readFileSync(index, 'utf8').toLowerCase();
+    const { text, pictures } = pageParts(readFileSync(join(pageDir, 'index.html'), 'utf8'));
+    let html = text.toLowerCase();
     for (const summary of requestSummaries) {
         if (summary) html = html.split(String(summary).toLowerCase()).join('');
     }
     for (const word of words) if (html.includes(word)) found.push(`page text: ${word}`);
-    const entries = [];
-    const walk = (dir) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-            const path = join(dir, entry.name);
-            if (entry.isDirectory()) walk(path);
-            else entries.push(path);
-        }
-    };
-    walk(pageDir);
     const forbidden = words.filter((word) => word.length >= 2);
-    for (const path of entries) {
-        if (path === index) continue;
-        const rel = relative(pageDir, path).split(sep).join('/').toLowerCase();
-        for (const word of forbidden) if (rel.includes(word)) found.push(`file name: ${word}`);
-        if (IMAGE_EXT.test(path)) {
-            const bytes = readableBytes(readFileSync(path)).toString('latin1').toLowerCase();
-            for (const word of forbidden) if (bytes.includes(word)) found.push(`picture data: ${word}`);
-        }
+    for (const picture of pictures) {
+        const bytes = readableBytes(picture).toString('latin1').toLowerCase();
+        for (const word of forbidden) if (bytes.includes(word)) found.push(`picture data: ${word}`);
     }
     return found;
 }
@@ -1021,9 +1008,6 @@ function generate({ resultsDir, against, pageDir, keyFile }) {
     const words = forbiddenWords(found.tools, found.tasks, against);
 
     mkdirSync(pageDir, { recursive: true });
-    rmSync(join(pageDir, 'images'), { recursive: true, force: true });
-    const imagesDir = join(pageDir, 'images');
-    mkdirSync(imagesDir, { recursive: true });
 
     let storageKey = '';
     for (let attempt = 0; attempt < 50; attempt += 1) {
@@ -1039,8 +1023,8 @@ function generate({ resultsDir, against, pageDir, keyFile }) {
             .map((row) => ({ ...row, ...viewOf(row.skill || row.other) }))
             .sort((a, b) => a.rank - b.rank);
         const rows = views.map((row) => {
-            const skill = row.skill ? copyPicture(row.skill.abs, imagesDir, words) : null;
-            const other = row.other ? copyPicture(row.other.abs, imagesDir, words) : null;
+            const skill = row.skill ? pictureUri(row.skill.abs) : null;
+            const other = row.other ? pictureUri(row.other.abs) : null;
             const sides = swap ? { a: other, b: skill } : { a: skill, b: other };
             return { ...sides, view: row.label };
         });
@@ -1122,4 +1106,4 @@ async function main() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
 
-export { generate, scanPage, forbiddenWords, renderPage, keyInsidePage };
+export { generate, scanPage, pageParts, forbiddenWords, renderPage, keyInsidePage };
