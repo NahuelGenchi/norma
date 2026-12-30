@@ -4,7 +4,7 @@ Norma is one design skill for coding agents. It is meant to help them make inter
 
 In Latin, a *norma* is the square a builder uses to check that things are true. In Spanish, it is a rule or a standard.
 
-**It is a work in progress. The skill is not written yet, and there is nothing to install.**
+**It is a work in progress. The first version is being written, it has not been tested yet, and there is nothing to install.**
 
 ## How it is built
 

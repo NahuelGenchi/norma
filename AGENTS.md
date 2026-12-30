@@ -10,7 +10,7 @@ It earns its place by test. Until the blind test in milestone M2 passes, nothing
 
 | Path | Contents |
 | :--- | :--- |
-| `skills/norma/` | The skill, the only part that gets installed: `SKILL.md` and `references/`. Planned in M1, not written yet |
+| `skills/norma/` | The skill, the only part that gets installed: `SKILL.md` with the core rules, and `references/` for each kind of project, planned in M1 |
 | `rules/global.md` | The master copy of the short rule for each tool's global instruction file. Nothing in this repository writes to anyone's global files yet |
 | `tools/check.mjs` | Checks the skill's form, links and hidden characters |
 | `tools/privacy-gate.mjs` | Checks tracked files and commits for private details |
