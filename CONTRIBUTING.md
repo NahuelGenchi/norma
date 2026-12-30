@@ -32,7 +32,7 @@ node tools/privacy-gate.mjs --self-test && node tools/privacy-gate.mjs
 node tools/privacy-gate.mjs --commits origin/main..HEAD
 ```
 
-`tools/check.mjs` reads the skill folder and every tracked Markdown file. It fails when the skill's name, description or length is out of bounds, when the skill folder holds anything but Markdown, when the skill contains a web address or a download command, when a link points to a missing file, or when a file holds hidden characters.
+`tools/check.mjs` reads the skill folder and every tracked Markdown file. It fails when the skill's name, description or length is out of bounds, when the skill folder holds anything but Markdown, when the skill contains a web address or a download command, when a link points to a missing file, or when a file holds hidden characters. It also checks the global rule text in `rules/global.md`.
 
 These checks show that the skill is well formed. They do not show that it makes better designs. Only a trigger run or a design test can say that, and a PR reports those separately, with the tool, its version, the model, the number of runs and every result, good or bad.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks that the skill is well formed. Node alone, no packages.
+// Checks that the skill and the global rule are well formed. Node alone, no packages.
 //
 //   node tools/check.mjs               the repository
 //   node tools/check.mjs --self-test   the rules, on made-up skills
@@ -14,9 +14,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = 'skills/norma';
+const RULE = 'rules/global.md';
 const MAX_LINES = 180;
 const MAX_REFERENCE_LINES = 250;
 const MAX_DESCRIPTION = 1024; // the shared skill format's limit
+const MAX_RULE = 600;
 
 // Zero-width, direction-changing and tag characters can hide text from a reader.
 const HIDDEN = /[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF\u{E0000}-\u{E007F}]/u;
@@ -90,6 +92,22 @@ function checkSkill(root) {
     return problems;
 }
 
+function checkRule(root) {
+    const path = join(root, RULE);
+    if (!existsSync(path)) return [`${RULE} is missing`];
+    const problems = [];
+    const report = (message) => problems.push(`${RULE}: ${message}`);
+    const text = readFileSync(path, 'utf8');
+    if (!/^##[ \t]+\S/.test(text)) report('does not start with a level-two heading');
+    if (!text.includes('`norma`')) report('does not name `norma` in backticks');
+    if (!/sub-?agents?\b/i.test(text)) report('does not mention sub-agents');
+    text.split('\n').forEach((line, i) => {
+        if (FETCHES.test(line)) report(`line ${i + 1} has a web address or a download command`);
+    });
+    if (text.length > MAX_RULE) report(`${text.length} characters, over ${MAX_RULE}`);
+    return problems;
+}
+
 function checkMarkdown(root, paths) {
     const problems = [];
     for (const path of paths) {
@@ -124,6 +142,13 @@ function selfTest() {
         ['a hidden character', { 'SKILL.md': good, 'references/web.md': 'Plain\u200B advice.\n' }, 'hidden character'],
     ];
     let failed = 0;
+    const judge = (what, expected, problems) => {
+        const right = expected ? problems.some((p) => p.includes(expected)) : problems.length === 0;
+        if (!right) {
+            console.error(`self-test: ${what}: expected ${expected ?? 'no problem'}, got ${JSON.stringify(problems)}`);
+            failed++;
+        }
+    };
     for (const [what, files, expected] of cases) {
         const root = mkdtempSync(join(tmpdir(), 'norma-check-'));
         try {
@@ -132,18 +157,36 @@ function selfTest() {
                 mkdirSync(dirname(join(root, path)), { recursive: true });
                 writeFileSync(join(root, path), files[path.slice(SKILL.length + 1)]);
             }
-            const problems = [...checkSkill(root), ...checkMarkdown(root, paths)];
-            const right = expected ? problems.some((p) => p.includes(expected)) : problems.length === 0;
-            if (!right) {
-                console.error(`self-test: ${what}: expected ${expected ?? 'no problem'}, got ${JSON.stringify(problems)}`);
-                failed++;
+            judge(what, expected, [...checkSkill(root), ...checkMarkdown(root, paths)]);
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+        }
+    }
+    const goodRule = '## Made-up heading\n\nLook at existing screens, then load the `norma` skill before writing code. Tell sub-agents to load it first.\n';
+    const ruleCases = [
+        ['a good rule', goodRule, null],
+        ['no rule', null, 'is missing'],
+        ['no level-two heading', goodRule.replace('## ', '# '), 'level-two heading'],
+        ['no backticked name', goodRule.replace('`norma`', 'norma'), 'in backticks'],
+        ['no sub-agents', goodRule.replace(' Tell sub-agents to load it first.', ''), 'sub-agents'],
+        ['a web address in the rule', `${goodRule}See https://example.com.\n`, 'web address'],
+        ['a download command in the rule', `${goodRule}Run npx something.\n`, 'download command'],
+        ['a long rule', `${goodRule}${'x'.repeat(500)}\n`, 'over 600'],
+    ];
+    for (const [what, rule, expected] of ruleCases) {
+        const root = mkdtempSync(join(tmpdir(), 'norma-check-'));
+        try {
+            if (rule !== null) {
+                mkdirSync(dirname(join(root, RULE)), { recursive: true });
+                writeFileSync(join(root, RULE), rule);
             }
+            judge(what, expected, checkRule(root));
         } finally {
             rmSync(root, { recursive: true, force: true });
         }
     }
     if (failed) process.exit(1);
-    console.log(`check: self-test passed, ${cases.length} cases`);
+    console.log(`check: self-test passed, ${cases.length + ruleCases.length} cases`);
 }
 
 function main() {
@@ -151,6 +194,7 @@ function main() {
     const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' })
         .split('\0').filter((path) => /\.(md|mjs|ya?ml|json|txt)$/.test(path) && existsSync(join(ROOT, path)));
     const problems = checkMarkdown(ROOT, tracked);
+    problems.push(...checkRule(ROOT));
     const written = existsSync(join(ROOT, SKILL));
     if (written) problems.push(...checkSkill(ROOT));
     if (problems.length) {
