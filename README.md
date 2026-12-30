@@ -4,28 +4,34 @@ Norma is one design skill for coding agents. It is meant to help them make inter
 
 In Latin, a *norma* is the square a builder uses to check that things are true. In Spanish, it is a rule or a standard.
 
-**The first version failed its test. It did not make designs better than using no skill at all, so there is nothing to install.**
+**The second version looked better than no skill in 14 of 18 blind comparisons, but it still failed its test, because one of its builds never did the job. There is nothing to install.**
 
 ## How it is built
 
 The plan is one short skill file with the core rules, and a separate reference for each kind of project: web, GTK and GNOME Shell, games, and reports. An agent opens only what the job needs. The skill is plain text. It has no scripts and never asks an agent to download anything.
 
-Before anyone installs it, it has to win a blind comparison against using no skill at all.
+Before anyone installs it, it has to win a blind comparison against using no skill at all, without breaking any build.
 
-## The test
+## The tests
 
-On 30 December 2026 the first version took that test. Three coding tools each did six jobs twice, once with Norma and once without, and the owner picked the better of each pair without knowing which was which.
+Each test has three coding tools do six jobs twice, once with Norma and once without. The owner picks the better of each pair without knowing which is which. The rules are published before the first build: at least 13 of 18 pairs won, and no broken build. The second test used a rewritten skill and six new jobs. Both were done on 30 December 2026.
 
-| | Pairs |
-| :--- | :--- |
-| Norma was better | 7 |
-| No skill was better | 9 |
-| Undecided | 2 |
-| Needed to pass | 13 of 18 |
+| | First version | Second version |
+| :--- | :--- | :--- |
+| Norma was better | 7 | 14 |
+| No skill was better | 9 | 4 |
+| Undecided | 2 | 0 |
+| Jobs never done, with Norma | 0 of 18 | 1 of 18 |
+| Jobs never done, without it | 0 of 18 | 0 of 18 |
+| Result | Failed | Failed |
 
-It did well on the game pause screen and the GNOME Shell popup, winning five of six pairs with one undecided. It did badly on web pages, reports and a GTK dialog, where the results often came out too plain or too narrow. Three pairs per job is too few to call that proven.
+**The job never done.** One tool opened the skill, wrote a plan for a report and ended without starting on it. It is not known whether the skill caused that. The rule was set before the run, so it is applied as written.
 
-Every pair, the checks and the cost are in [issue 13](https://github.com/NahuelGenchi/norma/issues/13).
+**The picks.** Luck alone would win 14 or more of 18 about 1.5% of the time, and would reach the mark of 13 at least once in two tries about 9% of the time. One person picked, so the result shows that person's taste.
+
+**The cost.** In Claude Code, the only one of the three with a price on record, the second version made a job about 1.4 times as expensive.
+
+Every pair, the checks and the cost are in [issue 13](https://github.com/NahuelGenchi/norma/issues/13) for the first version and [issue 32](https://github.com/NahuelGenchi/norma/issues/32) for the second.
 
 ## Milestones
 
