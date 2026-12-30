@@ -821,7 +821,7 @@ run_probe() {
         CHECK_MODE="$mode" XDG_CURRENT_DESKTOP=GNOME \
         XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share:/usr/share PATH="$PATH" \
         timeout --kill-after=5 55 dbus-run-session -- \
-        xvfb-run -a -s "-screen 0 1024x768x24" \
+        xvfb-run -a -s "-screen 0 1024x768x24 -nolisten local" \
         gjs -m "$TMP/probe.mjs" "$APP" "$DIR" "$sandbox/work" \
         > "$sandbox/probe.out" 2> "$sandbox/probe.err"
 }

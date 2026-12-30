@@ -1,0 +1,511 @@
+{
+  "coop": "Molino Hill Homes",
+  "year": 2025,
+  "previousYear": 2024,
+  "units": {
+    "gas": "kWh",
+    "electricity": "kWh",
+    "cost": "EUR"
+  },
+  "title": {
+    "en": "Molino Hill Homes: 2025 energy report",
+    "es": "Molino Hill Homes: informe de energía de 2025"
+  },
+  "summary": {
+    "en": "Molino Hill Homes spent 9,357 EUR on energy in 2024 and 9,044 EUR in 2025, 313 EUR less. Roble got a new heating system in June 2025. Its gas use from July to December fell to 3,110 kWh from 5,200 kWh in the same months of 2024, 40.2% less. Gas use in the other four buildings stayed close to its 2024 level. Fresno has no gas readings for September and October 2025 because its gas meter was replaced and readings are pending; totals count only the months with readings.",
+    "es": "Molino Hill Homes gastó 9.357 EUR en energía en 2024 y 9.044 EUR en 2025, 313 EUR menos. Roble recibió un sistema de calefacción nuevo en junio de 2025. Su consumo de gas de julio a diciembre bajó a 3.110 kWh desde 5.200 kWh en los mismos meses de 2024, un 40,2 % menos. El consumo de gas de los otros cuatro edificios se mantuvo cerca de su nivel de 2024. Fresno no tiene lecturas de gas de septiembre y octubre de 2025 porque se sustituyó el contador de gas y las lecturas están pendientes; los totales cuentan solo los meses con lecturas."
+  },
+  "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "buildings": [
+    {
+      "id": "roble",
+      "name": "Roble"
+    },
+    {
+      "id": "pino",
+      "name": "Pino"
+    },
+    {
+      "id": "olivo",
+      "name": "Olivo"
+    },
+    {
+      "id": "haya",
+      "name": "Haya"
+    },
+    {
+      "id": "fresno",
+      "name": "Fresno"
+    }
+  ],
+  "notes": {
+    "heating": {
+      "building": "roble",
+      "month": "2025-06",
+      "label": {
+        "en": "New heating system",
+        "es": "Nuevo sistema de calefacción"
+      }
+    },
+    "missing": [
+      {
+        "building": "fresno",
+        "months": [
+          "2025-09",
+          "2025-10"
+        ],
+        "reason": {
+          "en": "Gas meter replaced; readings pending.",
+          "es": "Contador de gas sustituido; lecturas pendientes."
+        }
+      }
+    ]
+  },
+  "records": [
+    {
+      "month": "2024-01",
+      "cost": 941,
+      "gas": {
+        "roble": 1200,
+        "pino": 1000,
+        "olivo": 820,
+        "haya": 700,
+        "fresno": 900
+      },
+      "electricity": {
+        "roble": 320,
+        "pino": 270,
+        "olivo": 220,
+        "haya": 180,
+        "fresno": 250
+      }
+    },
+    {
+      "month": "2024-02",
+      "cost": 907,
+      "gas": {
+        "roble": 1150,
+        "pino": 960,
+        "olivo": 800,
+        "haya": 680,
+        "fresno": 870
+      },
+      "electricity": {
+        "roble": 310,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2024-03",
+      "cost": 852,
+      "gas": {
+        "roble": 1050,
+        "pino": 900,
+        "olivo": 760,
+        "haya": 640,
+        "fresno": 820
+      },
+      "electricity": {
+        "roble": 290,
+        "pino": 250,
+        "olivo": 200,
+        "haya": 160,
+        "fresno": 230
+      }
+    },
+    {
+      "month": "2024-04",
+      "cost": 762,
+      "gas": {
+        "roble": 900,
+        "pino": 780,
+        "olivo": 680,
+        "haya": 580,
+        "fresno": 740
+      },
+      "electricity": {
+        "roble": 270,
+        "pino": 230,
+        "olivo": 190,
+        "haya": 150,
+        "fresno": 210
+      }
+    },
+    {
+      "month": "2024-05",
+      "cost": 692,
+      "gas": {
+        "roble": 800,
+        "pino": 700,
+        "olivo": 600,
+        "haya": 520,
+        "fresno": 660
+      },
+      "electricity": {
+        "roble": 260,
+        "pino": 220,
+        "olivo": 180,
+        "haya": 140,
+        "fresno": 200
+      }
+    },
+    {
+      "month": "2024-06",
+      "cost": 646,
+      "gas": {
+        "roble": 700,
+        "pino": 620,
+        "olivo": 520,
+        "haya": 460,
+        "fresno": 580
+      },
+      "electricity": {
+        "roble": 280,
+        "pino": 240,
+        "olivo": 190,
+        "haya": 150,
+        "fresno": 210
+      }
+    },
+    {
+      "month": "2024-07",
+      "cost": 683,
+      "gas": {
+        "roble": 720,
+        "pino": 610,
+        "olivo": 510,
+        "haya": 450,
+        "fresno": 570
+      },
+      "electricity": {
+        "roble": 330,
+        "pino": 280,
+        "olivo": 230,
+        "haya": 180,
+        "fresno": 250
+      }
+    },
+    {
+      "month": "2024-08",
+      "cost": 702,
+      "gas": {
+        "roble": 740,
+        "pino": 620,
+        "olivo": 520,
+        "haya": 460,
+        "fresno": 580
+      },
+      "electricity": {
+        "roble": 340,
+        "pino": 290,
+        "olivo": 240,
+        "haya": 190,
+        "fresno": 260
+      }
+    },
+    {
+      "month": "2024-09",
+      "cost": 691,
+      "gas": {
+        "roble": 760,
+        "pino": 650,
+        "olivo": 540,
+        "haya": 470,
+        "fresno": 600
+      },
+      "electricity": {
+        "roble": 310,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2024-10",
+      "cost": 736,
+      "gas": {
+        "roble": 850,
+        "pino": 740,
+        "olivo": 610,
+        "haya": 520,
+        "fresno": 680
+      },
+      "electricity": {
+        "roble": 290,
+        "pino": 250,
+        "olivo": 200,
+        "haya": 160,
+        "fresno": 230
+      }
+    },
+    {
+      "month": "2024-11",
+      "cost": 823,
+      "gas": {
+        "roble": 980,
+        "pino": 850,
+        "olivo": 700,
+        "haya": 600,
+        "fresno": 780
+      },
+      "electricity": {
+        "roble": 300,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2024-12",
+      "cost": 922,
+      "gas": {
+        "roble": 1150,
+        "pino": 980,
+        "olivo": 800,
+        "haya": 680,
+        "fresno": 880
+      },
+      "electricity": {
+        "roble": 320,
+        "pino": 270,
+        "olivo": 220,
+        "haya": 180,
+        "fresno": 250
+      }
+    },
+    {
+      "month": "2025-01",
+      "cost": 943,
+      "gas": {
+        "roble": 1190,
+        "pino": 1010,
+        "olivo": 810,
+        "haya": 710,
+        "fresno": 910
+      },
+      "electricity": {
+        "roble": 320,
+        "pino": 270,
+        "olivo": 220,
+        "haya": 180,
+        "fresno": 250
+      }
+    },
+    {
+      "month": "2025-02",
+      "cost": 909,
+      "gas": {
+        "roble": 1140,
+        "pino": 970,
+        "olivo": 790,
+        "haya": 690,
+        "fresno": 880
+      },
+      "electricity": {
+        "roble": 310,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2025-03",
+      "cost": 853,
+      "gas": {
+        "roble": 1040,
+        "pino": 910,
+        "olivo": 750,
+        "haya": 650,
+        "fresno": 830
+      },
+      "electricity": {
+        "roble": 290,
+        "pino": 250,
+        "olivo": 200,
+        "haya": 160,
+        "fresno": 230
+      }
+    },
+    {
+      "month": "2025-04",
+      "cost": 764,
+      "gas": {
+        "roble": 890,
+        "pino": 790,
+        "olivo": 670,
+        "haya": 590,
+        "fresno": 750
+      },
+      "electricity": {
+        "roble": 270,
+        "pino": 230,
+        "olivo": 190,
+        "haya": 150,
+        "fresno": 210
+      }
+    },
+    {
+      "month": "2025-05",
+      "cost": 694,
+      "gas": {
+        "roble": 790,
+        "pino": 710,
+        "olivo": 590,
+        "haya": 530,
+        "fresno": 670
+      },
+      "electricity": {
+        "roble": 260,
+        "pino": 220,
+        "olivo": 180,
+        "haya": 140,
+        "fresno": 200
+      }
+    },
+    {
+      "month": "2025-06",
+      "cost": 622,
+      "gas": {
+        "roble": 520,
+        "pino": 630,
+        "olivo": 510,
+        "haya": 470,
+        "fresno": 590
+      },
+      "electricity": {
+        "roble": 280,
+        "pino": 240,
+        "olivo": 190,
+        "haya": 150,
+        "fresno": 210
+      }
+    },
+    {
+      "month": "2025-07",
+      "cost": 643,
+      "gas": {
+        "roble": 430,
+        "pino": 620,
+        "olivo": 500,
+        "haya": 460,
+        "fresno": 580
+      },
+      "electricity": {
+        "roble": 330,
+        "pino": 280,
+        "olivo": 230,
+        "haya": 180,
+        "fresno": 250
+      }
+    },
+    {
+      "month": "2025-08",
+      "cost": 660,
+      "gas": {
+        "roble": 440,
+        "pino": 630,
+        "olivo": 510,
+        "haya": 470,
+        "fresno": 590
+      },
+      "electricity": {
+        "roble": 340,
+        "pino": 290,
+        "olivo": 240,
+        "haya": 190,
+        "fresno": 260
+      }
+    },
+    {
+      "month": "2025-09",
+      "cost": 646,
+      "gas": {
+        "roble": 450,
+        "pino": 660,
+        "olivo": 530,
+        "haya": 480,
+        "fresno": null
+      },
+      "electricity": {
+        "roble": 310,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2025-10",
+      "cost": 687,
+      "gas": {
+        "roble": 510,
+        "pino": 750,
+        "olivo": 600,
+        "haya": 530,
+        "fresno": null
+      },
+      "electricity": {
+        "roble": 290,
+        "pino": 250,
+        "olivo": 200,
+        "haya": 160,
+        "fresno": 230
+      }
+    },
+    {
+      "month": "2025-11",
+      "cost": 767,
+      "gas": {
+        "roble": 590,
+        "pino": 860,
+        "olivo": 690,
+        "haya": 610,
+        "fresno": 790
+      },
+      "electricity": {
+        "roble": 300,
+        "pino": 260,
+        "olivo": 210,
+        "haya": 170,
+        "fresno": 240
+      }
+    },
+    {
+      "month": "2025-12",
+      "cost": 856,
+      "gas": {
+        "roble": 690,
+        "pino": 990,
+        "olivo": 790,
+        "haya": 690,
+        "fresno": 890
+      },
+      "electricity": {
+        "roble": 320,
+        "pino": 270,
+        "olivo": 220,
+        "haya": 180,
+        "fresno": 250
+      }
+    }
+  ]
+}

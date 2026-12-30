@@ -1,0 +1,7 @@
+{
+  "uuid": "water-break@example.com",
+  "name": "Water Break",
+  "description": "A water reminder for the top bar.",
+  "shell-version": ["50"],
+  "version": 1
+}

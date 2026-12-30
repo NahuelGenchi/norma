@@ -11,8 +11,8 @@ Every trigger run and every design build calls a real tool signed in as the pers
 | Path | Purpose |
 | :--- | :--- |
 | [`trigger/`](trigger/) | Twenty requests and the runner that measures whether an agent opens Norma without being asked (issue #12) |
-| [`tasks/`](tasks/) | Six made-up design tasks, their starting projects and their checks, used by the blind design test (issue #13) |
-| [`blind/`](blind/) | Builds each task with and without Norma, makes the page for picking the better of two unlabeled results, and scores the picks (issue #13) |
+| [`tasks/`](tasks/) | Twelve made-up design tasks in two sets, their starting projects and their checks, used by the blind design tests (issues #13 and #32) |
+| [`blind/`](blind/) | Builds each task with and without Norma, makes the page for picking the better of two unlabeled results, and scores the picks (issues #13 and #32) |
 | [`lib/`](lib/) | Shared helpers: the sealed box, the browser, and the detector of an opened skill |
 
 ## Trigger requests
@@ -70,7 +70,7 @@ All three run inside the sealed box from [`tests/lib/sandbox.mjs`](lib/sandbox.m
 
 ## Design tasks
 
-[`tests/tasks/`](tasks/) holds six made-up design tasks for the blind test in issue #13. The tasks are separate from the trigger projects and are never private projects. Each task folder has the same shape:
+[`tests/tasks/`](tasks/) holds twelve made-up design tasks in two sets of six, one task for each kind of job. The tasks are separate from the trigger projects and are never private projects. Each task folder has the same shape:
 
 - `request.md`: the exact request given to the agent. It describes the project and what must keep working, and it does not mention Norma.
 - `checks.md`: the checks for the evaluator, both automatic checks and what to look at by eye. Do not show it to the agent doing the task.
@@ -78,17 +78,28 @@ All three run inside the sealed box from [`tests/lib/sandbox.mjs`](lib/sandbox.m
 - `check.sh`: the hard checks on a result folder. Run `tests/tasks/<task>/check.sh DIR`. It prints one line per check and exits nonzero if any check fails, so a broken build or a lost link, button or shortcut is not accepted.
 - `shot.sh`: the screenshots used for the blind comparison. Run `tests/tasks/<task>/shot.sh DIR OUT`.
 
+| Kind of job | First set (issue #13) | Second set (issue #32) |
+| :--- | :--- | :--- |
+| Bilingual web page | `bilingual-page` | `studio-page` |
+| Report | `html-report` | `energy-report` |
+| Web app screen | `react-restyle` | `bakery-orders` |
+| GTK program | `gtk-dialog` | `gtk-books` |
+| GNOME Shell popup | `shell-popup` | `shell-water` |
+| Browser game screen | `game-pause` | `game-levels` |
+
+The first set is practice now: the second version of the skill was written with its results in view, so it can no longer give a fair answer. The second set was written before that version was frozen and the skill was never tried on it before the test. A task that has been used to improve the skill does not count as a test again.
+
 Some tasks also have small `check.mjs` and `shot.mjs` helpers that `check.sh` and `shot.sh` call. Shared browser helpers live in `tests/lib/`.
 
-The blind test runs them with `tests/blind/build.mjs`, then `pairs.mjs` and `score.mjs`; each prints its options with `--help`. To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, set up the skill and global rule as the trigger runner does; for a baseline build, leave both out. The blind test builds each task in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
+The blind test runs them with `tests/blind/build.mjs`, then `pairs.mjs` and `score.mjs`; each prints its options with `--help`. To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, set up the skill and global rule as the trigger runner does; for a baseline build, leave both out. One blind test builds the six tasks of one set (`--task` picks them) in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
 
 ## Pass marks
 
 The marks below were set in the issues before any run.
 
 - **Trigger requests (issue #12):** in each tool, the skill opens in at least 9 of 10 wanted requests and in at most 1 of 10 unwanted requests. Below that, add about five core rules to the global rule and run again.
-- **Blind design test (issue #13):** at least 13 of 18 pairs won against no skill. A skill that does nothing reaches that mark about 5% of the time. Only if that passes, build the three web tasks (report, React screen, bilingual page) with Anthropic's `frontend-design` too: 9 more builds, and at least 5 of 9 pairs won against `frontend-design`. That comparison is rough, since luck alone reaches it half the time. There must be no broken build and no lost link, button or shortcut. Cost is recorded, and if Norma more than doubles it, that is fixed before a release.
+- **Blind design tests (issues #13 and #32):** at least 13 of 18 pairs won against no skill. A skill that does nothing reaches that mark about 5% of the time. Only if that passes, build the three web tasks (report, React screen, bilingual page) with Anthropic's `frontend-design` too: 9 more builds, and at least 5 of 9 pairs won against `frontend-design`. That comparison is rough, since luck alone reaches it half the time. There must be no broken build and no lost link, button or shortcut. Cost is recorded, and if Norma more than doubles it, that is fixed before a release.
 
 ## Recording results
 
-Every result is recorded in the issue that owns the run, good and bad alike, with the tool, its version, the model, the number of runs and the outcome. Trigger results go in issue #12. Blind design test results go in issue #13, with the decision to go on or stop, and a failed blind test is also published in the project README. Do not hide a failed or `no result` run, and do not describe the skill as proven until the marks are met and recorded.
+Every result is recorded in the issue that owns the run, good and bad alike, with the tool, its version, the model, the number of runs and the outcome. Trigger results go in issue #12. Blind design test results go in issue #13 for the first version and issue #32 for the second, with the decision to go on or stop, and a failed blind test is also published in the project README. Do not hide a failed or `no result` run, and do not describe the skill as proven until the marks are met and recorded.

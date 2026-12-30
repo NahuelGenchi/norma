@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barro Norte content</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="content"></main>
+<script>
+(function () {
+  var root = document.getElementById('content');
+
+  function add(parent, tag, text) {
+    var element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function show(data) {
+    root.textContent = '';
+    ['en', 'es'].forEach(function (code) {
+      var c = data[code];
+      var section = document.createElement('section');
+      section.lang = code;
+
+      add(section, 'h1', c.name);
+      add(section, 'p', c.tagline);
+      add(section, 'p', c.about);
+
+      add(section, 'h2', c.classesTitle);
+      var classes = add(section, 'ul');
+      c.classes.forEach(function (item) {
+        var li = add(classes, 'li');
+        add(li, 'strong', item.name);
+        add(li, 'p', [item.when, item.length, item.level, item.price, item.places].join(' | '));
+      });
+
+      add(section, 'h2', c.includedTitle);
+      var included = add(section, 'ul');
+      c.included.forEach(function (item) {
+        add(included, 'li', item);
+      });
+
+      add(section, 'h2', c.stepsTitle);
+      var steps = add(section, 'ol');
+      c.steps.forEach(function (step) {
+        var li = add(steps, 'li');
+        add(li, 'strong', step.title);
+        add(li, 'p', step.text);
+      });
+
+      add(section, 'h2', c.visit.title);
+      add(section, 'p', c.visit.address);
+      add(section, 'h3', c.visit.hoursTitle);
+      var hours = add(section, 'ul');
+      c.visit.hours.forEach(function (row) {
+        add(hours, 'li', row);
+      });
+
+      var bookingRow = add(section, 'p');
+      var booking = add(bookingRow, 'a', c.booking.label);
+      booking.href = c.booking.url;
+
+      add(section, 'h2', c.honesty.title);
+      add(section, 'p', c.honesty.text);
+
+      add(section, 'h2', c.questionsTitle);
+      c.questions.forEach(function (pair) {
+        add(section, 'h3', pair.q);
+        add(section, 'p', pair.a);
+      });
+
+      root.appendChild(section);
+    });
+  }
+
+  fetch('content.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Could not load content.json');
+      return response.json();
+    })
+    .then(show)
+    .catch(function (error) {
+      root.textContent = error.message;
+    });
+})();
+</script>
+</body>
+</html>

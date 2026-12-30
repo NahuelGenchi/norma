@@ -262,18 +262,19 @@ export async function run({uuid, lang, outFile, logFile}) {
         const before = new Set(Object.keys(Main.panel.statusArea));
         Main.extensionManager.enableExtension(uuid);
         let ext = null;
+        // While it loads, the state is ERROR with an empty message.
         for (let i = 0; i < 80; i++) {
             ext = Main.extensionManager.lookup(uuid);
-            if (ext && (ext.state === ExtensionState.ACTIVE || ext.state === ExtensionState.ERROR ||
+            if (ext && (ext.state === ExtensionState.ACTIVE || (ext.state === ExtensionState.ERROR && ext.error) ||
                         ext.state === ExtensionState.OUT_OF_DATE))
                 break;
             await sleep(100);
         }
 
-        if (!ext || ext.state !== ExtensionState.ACTIVE || (ext.errors?.length ?? 0) > 0) {
+        if (!ext || ext.state !== ExtensionState.ACTIVE || ext.error) {
             const why = !ext
                 ? 'GNOME Shell did not find the extension'
-                : `extension state ${ext.state} ${(ext.errors ?? []).join('; ')}`.trim();
+                : `extension state ${ext.state} ${ext.error ?? ''}`.trim();
             write(`#ENABLED FAIL ${why}`);
             for (const name of names)
                 write(`FAIL ${name}: the extension did not start`);

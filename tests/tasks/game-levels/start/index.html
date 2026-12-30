@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Moth</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="garden" role="img" aria-label="Moth flying through a dark garden toward a lantern"></canvas>
+
+    <section id="title-screen" class="screen" aria-labelledby="game-title">
+      <div class="panel">
+        <h1 id="game-title">Lantern Moth</h1>
+        <p>Help a small moth reach the lantern without touching the webs.</p>
+        <div class="buttons">
+          <button id="play-button" type="button">Play</button>
+          <button id="levels-button" type="button">Levels</button>
+        </div>
+        <p class="hint">Arrow keys or W A S D move the moth.</p>
+      </div>
+    </section>
+
+    <section id="levels-screen" class="screen" aria-labelledby="levels-title" hidden>
+      <div class="panel">
+        <h2 id="levels-title">Levels</h2>
+        <button id="back-button" type="button">Back</button>
+        <ol id="level-list" class="plain-list"></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

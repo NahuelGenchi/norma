@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horno del Puerto orders</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <h1>Horno del Puerto</h1>
+    <p id="today"></p>
+  </header>
+
+  <section id="state-panel" class="state" hidden></section>
+
+  <section id="orders-view">
+    <div class="toolbar">
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Customer or item" autocomplete="off">
+      <div id="filters" role="group" aria-label="Filter by status"></div>
+      <button id="undo" type="button" disabled>Undo</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="list-wrap"></div>
+  </section>
+</div>
+
+<dialog id="details" aria-labelledby="details-title">
+  <div id="details-body"></div>
+  <button id="close-details" type="button">Close</button>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

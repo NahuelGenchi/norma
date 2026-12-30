@@ -960,6 +960,7 @@ const VIEW_WORDS = [
     { test: /(?:^|-)en(?:-|$)/, text: 'English', rank: 0 },
     { test: /(?:^|-)empty(?:-|$)/, text: 'Empty list', rank: 40 },
     { test: /(?:^|-)dialog-\d/, text: 'Details open', rank: 20 },
+    { test: /(?:^|-)add(?:-|$)/, text: 'Adding one', rank: 20 },
     { test: /(?:^|-)dark(?:-|$)/, text: 'Dark', rank: 10 },
     { test: /(?:^|-)light(?:-|$)/, text: 'Light', rank: 0 },
     { test: /(?:^|-)360(?:-|$)/, text: 'Phone', rank: 1 },
