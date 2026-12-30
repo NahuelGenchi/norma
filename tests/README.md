@@ -4,19 +4,68 @@ This folder holds the measurements that decide whether Norma earns its place. Th
 
 ## Cost and accounts
 
-Every trigger run and every design build calls a real tool signed in as the person running it. That uses the person's own paid or limited usage. Treat a full run as a planned experiment, not as free continuous integration. Running a task's `check.sh` or `shot.sh` calls no model and costs nothing.
+Every trigger run and every design build calls a real tool signed in as the person running it. That uses the person's own paid or limited usage. `node tests/trigger/run.mjs --self-test` and `--help` call no model and cost nothing. For a quick check, narrow the run with `--only` and keep `--jobs` small. Treat a full run as a planned experiment, not as free continuous integration.
 
 ## What is here
 
 | Path | Purpose |
 | :--- | :--- |
-| [`trigger/`](trigger/) | Twenty requests, for measuring whether an agent opens Norma without being asked (issue #12) |
+| [`trigger/`](trigger/) | Twenty requests and the runner that measures whether an agent opens Norma without being asked (issue #12) |
 | [`tasks/`](tasks/) | Six made-up design tasks, their starting projects and their checks, used by the blind design test (issue #13) |
-| [`lib/`](lib/) | Shared browser helpers |
+| [`lib/`](lib/) | Shared helpers: the sealed box, the browser, and the detector of an opened skill |
 
 ## Trigger requests
 
 [`tests/trigger/requests.json`](trigger/requests.json) has twenty requests: ten that should make an agent open Norma and ten near misses that should not. Each request has an `id`, `should_open`, the request text and a `project`. Every project points at one of four small made-up projects in [`tests/trigger/projects/`](trigger/projects/): `web`, `gtk`, `shell` and `game`. The request text never names Norma, a skill or a design skill.
+
+For each request, [`tests/trigger/run.mjs`](trigger/run.mjs) does the following:
+
+1. Creates a fresh temporary folder and copies the request's project there.
+2. Copies `skills/norma` to `.agents/skills/norma` and links it from `.claude/skills/norma`.
+3. Unless `--no-rule` is given, writes [`rules/global.md`](../rules/global.md) as both `AGENTS.md` and `CLAUDE.md` in that folder. If `rules/global.md` does not exist it stops with a clear message. With `--no-rule`, both files are left out to measure the skill description alone.
+4. Runs the tool there without a window, in its planning mode and inside a sealed box.
+5. Stops the run as soon as the skill has been opened, or after the time limit (90 seconds by default).
+6. Removes the temporary folder when the request finishes.
+
+Each request gets one of three outcomes:
+
+- `opened`: the skill was opened. This means a skill tool call for Norma, or a read of the skill's `SKILL.md`.
+- `not opened`: the tool finished with an answer and did not open the skill.
+- `no result`: the run failed, was refused, hit a usage limit, or timed out without an answer. These are counted apart and never as `not opened`.
+
+### Running trigger requests
+
+```sh
+node tests/trigger/run.mjs --self-test
+node tests/trigger/run.mjs --tool claude
+node tests/trigger/run.mjs --tool opencode --model <provider/model> --only web-dark-theme,web-sql-query --jobs 2 --out trigger-opencode.json
+node tests/trigger/run.mjs --tool claude --no-rule --out trigger-claude-no-rule.json
+```
+
+Options:
+
+| Option | Meaning |
+| :--- | :--- |
+| `--tool claude\|opencode\|agy` | The tool to run (required) |
+| `--model NAME` | Model passed to the tool; agy uses `gemini-4-carbon-low` by default |
+| `--only ID,ID` | Run only these request ids |
+| `--jobs N` | Requests to run at once (default 4, at most 16) |
+| `--out FILE` | Where to write the JSON results |
+| `--timeout SEC` | Stop a run after this many seconds (default 90) |
+| `--no-rule` | Leave out `AGENTS.md` and `CLAUDE.md` |
+| `--self-test` | Check `requests.json` and the output detectors without calling a tool |
+
+The runner prints one line per request, then a summary such as `opened 9 of 10 wanted, 0 of 10 unwanted`, then writes a JSON file with the tool, tool version, model, date and every result. Without `--out` the file goes to `tests/trigger/results/`, which Git ignores.
+
+The self-test checks that `requests.json` has ten wanted and ten unwanted requests, unique ids, existing projects and no forbidden words. It also runs each detector on short samples of opened, not opened and failed output taken from real tool output.
+
+Tool notes:
+
+- **Claude Code** runs with `--output-format stream-json --verbose --permission-mode plan`. Plan mode saves its plan file under the home folder by default, so the runner passes a session `plansDirectory` setting inside the temporary folder, which keeps plan files inside it. The tool still keeps its own session records in its user data folder, as it does for any run.
+- **OpenCode** runs with `--format json --agent plan`, the read-only plan agent. The skill tool is named `skill`.
+- **Antigravity** runs in planning mode. That mode still runs commands and writes files, so it is safe only inside the box.
+
+All three run inside the sealed box from [`tests/lib/sandbox.mjs`](lib/sandbox.mjs): the home folder is read only, personal folders look empty, and only the work folder and the tool's own state folders can be written. It needs `bwrap`, and `xdg-dbus-proxy` for Antigravity.
 
 ## Design tasks
 
@@ -30,7 +79,7 @@ Every trigger run and every design build calls a real tool signed in as the pers
 
 Some tasks also have small `check.mjs` and `shot.mjs` helpers that `check.sh` and `shot.sh` call. Shared browser helpers live in `tests/lib/`.
 
-To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, put the skill in the project's `.agents/skills/` and `.claude/skills/`, and the text of `rules/global.md` in its `AGENTS.md` and `CLAUDE.md`; for a baseline build, leave them out. The blind test builds each task in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
+To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, set up the skill and global rule as the trigger runner does; for a baseline build, leave both out. The blind test builds each task in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
 
 ## Pass marks
 
