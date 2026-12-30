@@ -103,7 +103,7 @@ take_shot() {
         XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share:/usr/share PATH="$PATH" \
         "${scheme_env[@]}" \
         timeout --kill-after=5 45 dbus-run-session -- \
-        xvfb-run -a -s "-screen 0 1280x960x24 -nolisten local" bash -c '
+        xvfb-run -n "$((RANDOM % 20000 + 1000))" -a -s "-screen 0 1280x960x24 -nolisten local" bash -c '
             APP=$1; FILE=$2; TITLE=$3; ALT=$4; ARG=$5; LOG=$6
             if [ -n "$ARG" ]; then
                 "$APP" "$ARG" > "$LOG" 2>&1 &

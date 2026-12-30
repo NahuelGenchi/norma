@@ -106,11 +106,12 @@ ES_CHECKS=(
     "Spanish: shows errors for an empty title and pages not above zero, and Cancelar closes the dialog"
 )
 
-# Both languages at once, each on its own display. "-nolisten local" keeps a display out of the
-# name space that every sandbox shares, so checks running side by side cannot meet.
-run_probe en 99 &
+# Both languages at once, each on its own display. The number is random and "-nolisten local" keeps
+# the display out of the name space that every sandbox shares, so nothing running beside it can meet it.
+NUMBER=$((RANDOM % 20000 + 1000))
+run_probe en "$NUMBER" &
 EN_PID=$!
-run_probe es 130 &
+run_probe es "$((NUMBER + 1))" &
 wait "$EN_PID" "$!"
 print_checks "$TMP/sandbox-en/work/result.txt" "${EN_CHECKS[@]}"
 print_checks "$TMP/sandbox-es/work/result.txt" "${ES_CHECKS[@]}"

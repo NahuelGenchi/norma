@@ -139,7 +139,15 @@ export async function run({uuid, lang, outFile}) {
         };
         const stateOf = target => {
             const a = target?.actor, d = a?._delegate;
-            for (const o of [a, d, a?._switch, d?._switch]) {
+            // A switch can also be drawn inside a plain button, so the drawn switch is asked before the button.
+            const drawn = actor => {
+                for (const child of actor?.get_children?.() ?? []) {
+                    const found = typeof child.state === 'boolean' ? child : drawn(child);
+                    if (found) return found;
+                }
+                return null;
+            };
+            for (const o of [a?._switch, d?._switch, drawn(a), a, d]) {
                 if (!o) continue;
                 if (typeof o.state === 'boolean') return o.state;
                 if (typeof o.checked === 'boolean') return o.checked;

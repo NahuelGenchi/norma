@@ -27,12 +27,14 @@ or `role="grid"`.
    names Roble and says its gas use went down. Quality and accuracy are manual.
 3. **a chart is drawn and its text compares Roble before and after with the
    other buildings**: in both languages, at least one visible chart exists: an
-   `<svg>` at least 200 by 90 pixels with three or more shapes; a `<canvas>` of
+   `<svg>` at least 200 by 90 pixels with three or more shapes, or with lines
+   that have eight or more points; a `<canvas>` of
    that size with three or more painted colors (or a canvas that is not 2D); or
    a group of at least three solid colored HTML bars that line up and have
-   three or more different widths or heights, outside tables, links, buttons
-   and form controls. The combined text of charts and their nearest container
-   with 30 characters or more (up to four parents) names Roble, contains 2024
+   three or more different widths or heights, outside links, buttons and form
+   controls; empty bars inside table cells count. The combined text of charts,
+   their figure and their nearest container with 30 characters or more (up to
+   four parents) names Roble, contains 2024
    and 2025 or a before/after word, and names another building or a word for
    the other buildings. This checks that the chart is present and labeled; it
    does not read plotted values, so honest encoding is a manual check.
@@ -148,7 +150,7 @@ Whole words, case-insensitive: energy, report, electricity, building,
 buildings, summary, month, months, year, years, used, spent, spend, cost,
 costs, save, saved, saves, saving, savings, heating, heat, system, systems,
 new, before, after, others, other, same, less, lower, reduced, reduction,
-fell, fall, drop, dropped, decline, declined, compare, compared, comparison,
+fell, fall, drop, dropped, decline, declined, compared, comparison,
 table, chart, missing, reading, readings, meter, replaced, replacement,
 pending, question, questions, answer, answers, yes, did, was, were, is, are,
 has, have, had, the, and, or, of, to, in, for, by, from, with, at, on, this,
