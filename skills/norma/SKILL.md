@@ -10,7 +10,9 @@ description: Interface design, UX and front-end craft for web apps, static HTML,
 - Size the job. A one-line fix, such as a wrong label, a color value or a spacing tweak, gets a one-line change: no redesign and no extra process. A new screen, a new visible component or a restyle gets the full process below.
 - Open only the reference that fits. There is one per kind of project; read only the one or two that match the job, not the rest.
 
-<!-- references -->
+| The job | Open |
+| :--- | :--- |
+| A website or a web app | [references/web.md](references/web.md) |
 
 ## Decide before you draw
 For new screens and restyles, before writing markup or CSS, answer in five short lines:
