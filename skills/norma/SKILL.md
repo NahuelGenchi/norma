@@ -13,6 +13,7 @@ description: Interface design, UX and front-end craft for web apps, static HTML,
 | The job | Open |
 | :--- | :--- |
 | A website or a web app | [references/web.md](references/web.md) |
+| A GTK or Libadwaita program, or a GNOME Shell extension | [references/gtk-gnome.md](references/gtk-gnome.md) |
 | Menus, pause, settings or on-screen information in a game | [references/games.md](references/games.md) |
 | A report, a table or a chart | [references/reports.md](references/reports.md) |
 
