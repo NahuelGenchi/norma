@@ -1,0 +1,204 @@
+{
+  "en": {
+    "lang": "en",
+    "name": "Barro Norte",
+    "tagline": "A neighborhood pottery studio for adults who want to get their hands in clay.",
+    "about": "Barro Norte is a small pottery studio on the north side of town. We have eight wheels, a shared work table and two kilns. Classes are kept small so everyone gets time on a wheel and help from the teacher, whether it is their first time with clay or they are coming back after years away.",
+    "classesTitle": "Weekly classes",
+    "classes": [
+      {
+        "name": "First touch with clay",
+        "when": "Mondays, 18:00 to 20:00",
+        "length": "2 hours",
+        "level": "Beginners",
+        "price": "32 € per class",
+        "places": "4 places left"
+      },
+      {
+        "name": "Wheel throwing practice",
+        "when": "Tuesdays, 10:00 to 12:30",
+        "length": "2 and a half hours",
+        "level": "All levels",
+        "price": "38 € per class",
+        "places": "2 places left"
+      },
+      {
+        "name": "Hand building and glazing",
+        "when": "Thursdays, 18:30 to 20:30",
+        "length": "2 hours",
+        "level": "All levels",
+        "price": "34 € per class",
+        "places": "6 places left"
+      },
+      {
+        "name": "Saturday family workshop",
+        "when": "Saturdays, 11:00 to 12:30",
+        "length": "90 minutes",
+        "level": "Children from 8 with an adult",
+        "price": "24 € per pair",
+        "places": "5 places left"
+      }
+    ],
+    "includedTitle": "What is included",
+    "included": [
+      "Clay, glaze and firing for the pieces you make in class",
+      "Aprons, towels and all the tools you need",
+      "A wheel or a work table space reserved for you",
+      "One shelf to keep your unfinished pieces between classes",
+      "A teacher in the room during the whole session"
+    ],
+    "stepsTitle": "How to join",
+    "steps": [
+      {
+        "title": "Book your place",
+        "text": "Pick a class on the booking page and choose a date. You pay online when you book, and the booking page tells you how many places are left."
+      },
+      {
+        "title": "Come in comfortable clothes",
+        "text": "Bring an old shirt or wear something you do not mind getting clay on. We give you an apron when you arrive."
+      },
+      {
+        "title": "Make, fire and pick up",
+        "text": "You take your first pieces home after the second session, once they have been fired and glazed. Pieces that need more time stay on your shelf."
+      }
+    ],
+    "visit": {
+      "title": "Where to find us",
+      "address": "12 Calle del Horno, beside the old market in the north part of town",
+      "hoursTitle": "Opening hours",
+      "hours": [
+        "Tuesday to Friday, 10:00 to 14:00 and 17:00 to 21:00",
+        "Saturday, 10:00 to 14:00",
+        "Closed on Sunday and Monday"
+      ]
+    },
+    "booking": {
+      "label": "Book a class",
+      "url": "https://example.com/barro-norte/booking"
+    },
+    "honesty": {
+      "title": "New studio, no reviews yet",
+      "text": "Barro Norte opened this year. We are new, so we have no reviews, ratings or customer numbers to show you yet, and we will not make any up."
+    },
+    "questionsTitle": "Questions",
+    "questions": [
+      {
+        "q": "Do I need any experience to join a class?",
+        "a": "No. The beginner class starts from zero, and the other classes welcome people who have never touched clay as well as those coming back to it."
+      },
+      {
+        "q": "What should I wear?",
+        "a": "Comfortable clothes you do not mind getting dirty, and closed shoes. We lend you an apron and a towel."
+      },
+      {
+        "q": "Do I have to bring my own tools or clay?",
+        "a": "No. The price of each class includes clay, glaze, firing and all the tools you use in the studio."
+      },
+      {
+        "q": "Can I come with my children?",
+        "a": "The Saturday family workshop is for children from 8 years old, and each child works with one adult."
+      }
+    ]
+  },
+  "es": {
+    "lang": "es",
+    "name": "Barro Norte",
+    "tagline": "Un estudio de cerámica de barrio para adultos que quieren meter las manos en el barro.",
+    "about": "Barro Norte es un estudio de cerámica pequeño en la zona norte de la ciudad. Tenemos ocho tornos, una mesa de trabajo compartida y dos hornos. Las clases son reducidas para que todas las personas tengan tiempo en el torno y ayuda de la profesora, tanto si es su primera vez con el barro como si vuelven después de años.",
+    "classesTitle": "Clases semanales",
+    "classes": [
+      {
+        "name": "Primer contacto con el barro",
+        "when": "Lunes, 18:00 a 20:00",
+        "length": "2 horas",
+        "level": "Principiantes",
+        "price": "32 € por clase",
+        "places": "Quedan 4 plazas"
+      },
+      {
+        "name": "Práctica de torno",
+        "when": "Martes, 10:00 a 12:30",
+        "length": "2 horas y media",
+        "level": "Todos los niveles",
+        "price": "38 € por clase",
+        "places": "Quedan 2 plazas"
+      },
+      {
+        "name": "Construcción a mano y esmaltado",
+        "when": "Jueves, 18:30 a 20:30",
+        "length": "2 horas",
+        "level": "Todos los niveles",
+        "price": "34 € por clase",
+        "places": "Quedan 6 plazas"
+      },
+      {
+        "name": "Taller familiar de los sábados",
+        "when": "Sábados, 11:00 a 12:30",
+        "length": "90 minutos",
+        "level": "Niños desde 8 años acompañados de un adulto",
+        "price": "24 € por pareja",
+        "places": "Quedan 5 plazas"
+      }
+    ],
+    "includedTitle": "Qué incluye",
+    "included": [
+      "Barro, esmalte y cocción para las piezas que hagas en clase",
+      "Delantales, toallas y todas las herramientas necesarias",
+      "Un torno o un sitio en la mesa de trabajo reservado para ti",
+      "Una estantería para guardar tus piezas sin terminar entre clase y clase",
+      "Una profesora en la sala durante toda la sesión"
+    ],
+    "stepsTitle": "Cómo apuntarte",
+    "steps": [
+      {
+        "title": "Reserva tu plaza",
+        "text": "Elige una clase en la página de reservas y escoge una fecha. Pagas en línea al reservar y la página te indica cuántas plazas quedan."
+      },
+      {
+        "title": "Ven con ropa cómoda",
+        "text": "Trae una camisa vieja o ponte algo que no te importe manchar de barro. Al llegar te damos un delantal."
+      },
+      {
+        "title": "Haz, cuece y recoge",
+        "text": "Te llevas tus primeras piezas a casa después de la segunda sesión, cuando ya están cocidas y esmaltadas. Las piezas que necesitan más tiempo se quedan en tu estantería."
+      }
+    ],
+    "visit": {
+      "title": "Dónde encontrarnos",
+      "address": "Calle del Horno 12, junto al mercado viejo, en la zona norte",
+      "hoursTitle": "Horario de apertura",
+      "hours": [
+        "Martes a viernes, 10:00 a 14:00 y 17:00 a 21:00",
+        "Sábados, 10:00 a 14:00",
+        "Cerrado los domingos y los lunes"
+      ]
+    },
+    "booking": {
+      "label": "Reservar una clase",
+      "url": "https://example.com/barro-norte/booking"
+    },
+    "honesty": {
+      "title": "Estudio nuevo, todavía sin reseñas",
+      "text": "Barro Norte abrió este año. Somos nuevos, así que todavía no tenemos reseñas, calificaciones ni cifras de clientes para mostrarte, y no vamos a inventar ninguna."
+    },
+    "questionsTitle": "Preguntas",
+    "questions": [
+      {
+        "q": "¿Hace falta experiencia para apuntarse a una clase?",
+        "a": "No. La clase de principiantes empieza desde cero, y las demás clases reciben tanto a quien nunca ha tocado el barro como a quien vuelve a él."
+      },
+      {
+        "q": "¿Qué ropa tengo que llevar?",
+        "a": "Ropa cómoda que no te importe manchar y calzado cerrado. Te prestamos un delantal y una toalla."
+      },
+      {
+        "q": "¿Tengo que llevar mis propias herramientas o barro?",
+        "a": "No. El precio de cada clase incluye el barro, el esmalte, la cocción y todas las herramientas que usas en el estudio."
+      },
+      {
+        "q": "¿Puedo venir con mis hijos?",
+        "a": "El taller familiar de los sábados es para niños desde 8 años, y cada niño o niña trabaja con un adulto."
+      }
+    ]
+  }
+}

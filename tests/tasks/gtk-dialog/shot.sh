@@ -111,7 +111,7 @@ take_shot() {
         XDG_DATA_DIRS=/usr/share/ubuntu:/usr/share/gnome:/usr/local/share:/usr/share PATH="$PATH" \
         "${scheme_env[@]}" \
         timeout --kill-after=5 45 dbus-run-session -- \
-        xvfb-run -a -s "-screen 0 1024x768x24" bash -c '
+        xvfb-run -a -s "-screen 0 1024x768x24 -nolisten local" bash -c '
             APP=$1; FILE=$2; TITLE=$3; LOG=$4
             "$APP" --dialog > "$LOG" 2>&1 &
             APP_PID=$!
