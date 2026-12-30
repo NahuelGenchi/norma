@@ -2,6 +2,19 @@
 
 Read this with `SKILL.md` when the job is the menus, pause or settings screens, prompts, HUD or controller focus of a game, above all a browser game. A game with ordinary HTML menus inside a website needs only the parts on reading over a picture, settings and HUD density; skip the controller, pixel and canvas sections. The game's own art, fonts and existing screens win over anything here.
 
+## What finished looks like
+
+A game screen should look like part of the game, not like a web form on top of it.
+
+- **Material.** Panels, buttons and icons use the game's own colors, shapes and objects. Take two or three things the player sees while playing and use them: the player's figure as the marker on the chosen item, an obstacle or a prize as an icon, the ground or the sky as the panel's color.
+- **A title with weight.** 40 to 64px in the game's bright color, with room around it.
+- **Large items.** Buttons at least 48px high and 260px wide, the main one filled with the bright color, the others in a deeper tone of the panel. The chosen one has a ring, a marker and a lighter fill.
+- **Context that helps.** Under the title, one line with what matters now, such as score, time or place. At the bottom, one line with the keys or buttons that work here, drawn as small key caps.
+- **Choice screens**, such as characters or items, use large tiles in a grid, each with its own small picture drawn from the game, its name, and its state. Tiles that are not available yet look different in shape and say why.
+- **The scene stays.** The game's world is visible behind, still or slowly moving, so the screen never floats on a flat color.
+
+Not when: the game has a style guide or finished menus; copy those.
+
 ## Reading over a moving picture
 - Long text belongs on a solid backing plate, not directly on gameplay. Subtitles, tutorial lines and dialogs use `background: rgb(0 0 0 / .75)` with `padding: 8px 16px` and the corner radius the game already uses for panels. That plate still gives white text about 10:1 contrast over pure white, so it holds on the brightest frame.
 - Short labels over the action (a counter, an item name, a prompt) can skip the plate when the scene behind them stays dark or calm. Otherwise they need a hard dark outline 1 or 2px thick on four or eight sides: `text-shadow` offsets with 0 blur, or the game's engine equivalent. A wide soft glow adds haze without raising contrast much and smears over motion.
@@ -54,7 +67,7 @@ Read this with `SKILL.md` when the job is the menus, pause or settings screens, 
   box-shadow: 0 0 0 6px #111;
 }
 .menu button:focus::after {
-  content: "▶";
+  content: "▶" / ""; /* the empty text keeps the arrow out of the button's name */
   position: absolute;
   left: -1.4em;
   top: 0.15em;

@@ -2,12 +2,24 @@
 
 Open this after `SKILL.md` when the job is a GTK 4 or Libadwaita program, or a GNOME Shell extension. The widget names, defaults and deprecations below match GTK 4.22, Libadwaita 1.9 and GNOME Shell 50.1; on an older release, check a widget's version note before using it.
 
+## What finished looks like
+
+**A form in a dialog.** `content-width` of 480 to 560, set on purpose: without it an `AdwDialog` shrinks to fit its narrowest content and looks cramped. The title is in the middle with clear space on both sides. Fields are split into two or three `AdwPreferencesGroup`s by meaning, such as what it is, where it goes and when it runs, 24px apart, each with a short title when the meaning is not obvious. Up to about four short fields, put "Cancel" and the main verb in the header bar. With more, or when the title gets squeezed, put them in a bottom bar at the end, side by side, with the main one in the accent color. The whole form is visible with no scrolling. Leave `content-height` unset so the dialog ends right after the buttons, with no empty area.
+
+**A main window.** Around 900 by 640. A header bar with the main action as a button with an icon and a word. Then the content in an `AdwClamp` of 700 to 860, or a sidebar and a content page when there are categories. Rows are `AdwActionRow`s with something to look at at the start (an icon on a tinted rounded square, a picture, or the first letter), title, subtitle, and at the end the state as a small filled label and the main action for that row. Group rows under titles with a count. When there are totals worth knowing, put them on top as two to four `card`s with a large `title-1` number and a `caption` below.
+
+**An empty screen.** An `AdwStatusPage` with a large symbolic icon in the accent color, a title, one sentence, and a `pill` `suggested-action` button.
+
+**A popup in the top bar.** The one value that matters is large, bold and centered at the top, in the full text color and never muted, with a short line of context under it. Then the main button, filled with the accent color, and the secondary one beside it with the same width. Then the choices, visible, with a clear mark on the selected one. Separate the parts with 12 to 18px or one separator, and keep the popup 280 to 360px wide.
+
+Not when: the app already has its own window layout; match it.
+
 ## Pick the widget
 
 - **Window with a header bar.** An `AdwApplicationWindow` whose content is an `AdwToolbarView`: add an `AdwHeaderBar` with `adw_toolbar_view_add_top_bar` (UI file: `<child type="top">`), and put the page in the content slot. In plain GTK use `GtkApplicationWindow` with a `GtkHeaderBar` as titlebar.
 - **Settings page.** `AdwPreferencesDialog` holding `AdwPreferencesPage`s of `AdwPreferencesGroup`s. Rows: `AdwSwitchRow` for on/off, `AdwComboRow` for one of many, `AdwSpinRow` for numbers, `AdwEntryRow` and `AdwPasswordEntryRow` for text, `AdwActionRow` for a label with a control at its end, `AdwButtonRow` for an action, `AdwExpanderRow` for extra options. Set `search-enabled` TRUE when there is more than one page; `adw_preferences_dialog_add_toast` shows a toast over the pages.
 - **List of options.** In settings, `AdwComboRow` opens a popover list and mirrors `GtkDropDown`. Elsewhere: `GtkDropDown` for one choice; `AdwToggleGroup` or `AdwInlineViewSwitcher` (1.7) for a few choices visible at once; `GtkListBox` with the `.boxed-list` class for a short list of rows; `GtkListView`, `GtkColumnView` or `GtkGridView` for long or column data.
-- **Short form.** An `AdwDialog` with an `AdwToolbarView`: `AdwHeaderBar` on top, one `AdwPreferencesGroup` of `AdwEntryRow`s as content. Put "Cancelar" at the start of the header bar and the confirming verb at the end with `suggested-action`; set the dialog's `default-widget` to the confirm button and `activates-default` TRUE on each `AdwEntryRow`.
+- **Form in a dialog.** An `AdwDialog` with `content-width` 480 to 560 and an `AdwToolbarView`: `AdwHeaderBar` on top, an `AdwPreferencesPage` with two or three `AdwPreferencesGroup`s of rows as content, and for longer forms a bottom bar (`adw_toolbar_view_add_bottom_bar`) with "Cancelar" and the confirming verb. The confirming verb has `suggested-action`; when both sit in the header bar, set `show-end-title-buttons` and `show-start-title-buttons` to FALSE so there is no close button beside them; set the dialog's `default-widget` to the confirm button and `activates-default` TRUE on each `AdwEntryRow`.
 - **Confirmation.** `AdwAlertDialog`: the heading is the question, the body states the consequence, two or three responses name their outcome, the destructive response gets `ADW_RESPONSE_DESTRUCTIVE`, and `default-response` names "cancel".
 - **Passing message.** `AdwToast` added to an `AdwToastOverlay` with `adw_toast_overlay_add_toast`. Timeout defaults to 5 s; one optional button (`button-label` plus `action-name`), for example "Deshacer". For a warning that stays until fixed, use `AdwBanner` (`revealed`), not a toast, and keep errors that need a decision on the page.
 - **Empty, error or loading page.** `AdwStatusPage`: `icon-name`, `title` (plain text), `description` (markup) and `child` for the action button. Add the `.compact` class in sidebars and popovers; for loading, set an `AdwSpinnerPaintable` as `paintable`.
@@ -58,7 +70,7 @@ GTK 4.22 marks these as deprecated in 4.10 (4.18 for the shortcuts window):
 - Light and dark follow the system by default; leave `AdwStyleManager:color-scheme` at its default unless the app has its own appearance switch. In CSS, `@media (prefers-color-scheme: dark)` and `@media (prefers-contrast: more)` work in GTK 4.22, so custom rules need no fixed colors either.
 - Ready-made classes in Libadwaita 1.9:
   - Buttons: `suggested-action`, `destructive-action`, `flat` (icon buttons in bars and rows), `raised`, `circular`, `pill` (a large rounded call-to-action button, for example "Empezar"; Libadwaita only), `linked` to join adjacent buttons.
-  - Containers and lists: `card` (a 12px-radius surface; do not wrap every group), `boxed-list` on a `GtkListBox`, `boxed-list-separate` for a row per card, `navigation-sidebar` on a `GtkListBox`, `toolbar` on a box used as a bar in `AdwToolbarView`.
+  - Containers and lists: `card` (a 12px-radius surface, for figures and for groups that are not rows), `boxed-list` on a `GtkListBox`, `boxed-list-separate` for a row per card, `navigation-sidebar` on a `GtkListBox`, `toolbar` on a box used as a bar in `AdwToolbarView`.
   - Text: `title-1` (181%, weight 800), `title-2` and `title-3` (136%), `title-4` (118%), `heading` (bold), `body`, `caption` and `caption-heading` (82%), `numeric` (tabular figures), `monospace`, `dimmed`, `error`, `warning`, `success`, `accent`.
   - Rows: `property` on an `AdwActionRow` or `AdwExpanderRow` when a read-only value matters more than its name; combine it with `monospace` for IDs and paths.
 - `dimmed` is the current name for muted text. `dim-label` still matches in Libadwaita 1.9 as an alias and is the only one of the two that plain GTK's built-in theme defines.
@@ -161,4 +173,5 @@ Answer yes or no for each by looking at the running result:
 7. Does every icon-only button have both a tooltip and an accessible name, and does every shortened name keep its full text reachable?
 8. Are animations and CSS transitions off when reduced motion or `gtk-enable-animations` is off?
 9. For an extension, is every custom class prefixed, is the top bar item one small symbolic icon, and does disabling then enabling the extension leave no error and no leftover actor or quick settings item?
-10. Was the result checked under `xvfb-run -a` or in the private headless shell, never on the live desktop?
+10. Is every dialog at least 480px wide with its title and buttons clear of each other, and does no window have a large empty area by accident?
+11. Was the result checked under `xvfb-run -a` or in the private headless shell, never on the live desktop?
