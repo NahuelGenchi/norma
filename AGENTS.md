@@ -2,6 +2,8 @@
 
 ## The project
 
+**Discontinued on 30 December 2026.** The skill did not pass its tests and was never released. The README says why.
+
 Norma is one design, UX and front-end skill for coding agents: websites and web apps, GTK and GNOME Shell, game screens, and visual reports, in English and Spanish. It has to work in Claude Code, OpenCode and Antigravity, on their own and inside T3 Code, and to be used without being asked for.
 
 It earns its place by test. Until the blind test in milestone M2 passes, nothing is installed for a whole PC and nothing here is described as proven.
