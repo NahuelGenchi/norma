@@ -1,0 +1,509 @@
+{
+  "network": "Riverside Public Library Network",
+  "year": 2025,
+  "summary": "The network lent 269,111 items in 2025 and recorded 7,559 late returns. Maple Hollow was the only branch to lose readers: loans fell 18.6% from January to December. Cedar Point has no figures for August and September because it was closed for renovation. Every other branch lent more in December than in January, and Birchwood grew the most.",
+  "holidayNote": "All branches are closed on public holidays.",
+  "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "branches": [
+    {
+      "id": "alder",
+      "name": "Alder Street",
+      "openingHours": {
+        "mondayToThursday": "9:00-20:00",
+        "friday": "9:00-18:00",
+        "saturday": "10:00-16:00",
+        "sunday": "Closed"
+      },
+      "note": "Evening homework help runs on Tuesdays."
+    },
+    {
+      "id": "birchwood",
+      "name": "Birchwood",
+      "openingHours": {
+        "mondayToThursday": "10:00-19:00",
+        "friday": "10:00-18:00",
+        "saturday": "10:00-15:00",
+        "sunday": "Closed"
+      },
+      "note": "New children's wing opened in March."
+    },
+    {
+      "id": "cedar",
+      "name": "Cedar Point",
+      "openingHours": {
+        "mondayToFriday": "9:00-17:00",
+        "saturday": "10:00-14:00",
+        "sunday": "Closed"
+      },
+      "note": "Closed for renovation in August and September."
+    },
+    {
+      "id": "eastgate",
+      "name": "Eastgate",
+      "openingHours": {
+        "mondayToThursday": "9:00-21:00",
+        "friday": "9:00-19:00",
+        "saturday": "9:00-17:00",
+        "sunday": "12:00-17:00"
+      },
+      "note": "Sunday hours added in January."
+    },
+    {
+      "id": "maple",
+      "name": "Maple Hollow",
+      "openingHours": {
+        "mondayToThursday": "9:00-19:00",
+        "friday": "9:00-17:00",
+        "saturday": "10:00-16:00",
+        "sunday": "Closed"
+      },
+      "note": "Shortened Friday hours began in May."
+    },
+    {
+      "id": "willow",
+      "name": "Willow Bend",
+      "openingHours": {
+        "mondayToThursday": "10:00-20:00",
+        "friday": "10:00-18:00",
+        "saturday": "10:00-16:00",
+        "sunday": "12:00-16:00"
+      },
+      "note": "Moved into the new reading room in February."
+    }
+  ],
+  "records": [
+    {
+      "branch": "alder",
+      "month": "2025-01",
+      "loans": 4135,
+      "lateReturns": 79
+    },
+    {
+      "branch": "alder",
+      "month": "2025-02",
+      "loans": 4150,
+      "lateReturns": 112
+    },
+    {
+      "branch": "alder",
+      "month": "2025-03",
+      "loans": 4420,
+      "lateReturns": 108
+    },
+    {
+      "branch": "alder",
+      "month": "2025-04",
+      "loans": 4240,
+      "lateReturns": 92
+    },
+    {
+      "branch": "alder",
+      "month": "2025-05",
+      "loans": 4210,
+      "lateReturns": 80
+    },
+    {
+      "branch": "alder",
+      "month": "2025-06",
+      "loans": 3905,
+      "lateReturns": 105
+    },
+    {
+      "branch": "alder",
+      "month": "2025-07",
+      "loans": 3780,
+      "lateReturns": 92
+    },
+    {
+      "branch": "alder",
+      "month": "2025-08",
+      "loans": 4005,
+      "lateReturns": 87
+    },
+    {
+      "branch": "alder",
+      "month": "2025-09",
+      "loans": 4440,
+      "lateReturns": 84
+    },
+    {
+      "branch": "alder",
+      "month": "2025-10",
+      "loans": 4680,
+      "lateReturns": 126
+    },
+    {
+      "branch": "alder",
+      "month": "2025-11",
+      "loans": 4535,
+      "lateReturns": 110
+    },
+    {
+      "branch": "alder",
+      "month": "2025-12",
+      "loans": 4505,
+      "lateReturns": 98
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-01",
+      "loans": 3520,
+      "lateReturns": 77
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-02",
+      "loans": 3580,
+      "lateReturns": 107
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-03",
+      "loans": 3700,
+      "lateReturns": 101
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-04",
+      "loans": 3765,
+      "lateReturns": 93
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-05",
+      "loans": 3625,
+      "lateReturns": 80
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-06",
+      "loans": 3570,
+      "lateReturns": 107
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-07",
+      "loans": 3505,
+      "lateReturns": 96
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-08",
+      "loans": 3600,
+      "lateReturns": 89
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-09",
+      "loans": 4235,
+      "lateReturns": 93
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-10",
+      "loans": 4330,
+      "lateReturns": 130
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-11",
+      "loans": 4450,
+      "lateReturns": 122
+    },
+    {
+      "branch": "birchwood",
+      "month": "2025-12",
+      "loans": 4490,
+      "lateReturns": 111
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-01",
+      "loans": 2810,
+      "lateReturns": 76
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-02",
+      "loans": 2815,
+      "lateReturns": 99
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-03",
+      "loans": 2995,
+      "lateReturns": 97
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-04",
+      "loans": 2870,
+      "lateReturns": 85
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-05",
+      "loans": 2850,
+      "lateReturns": 77
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-06",
+      "loans": 2640,
+      "lateReturns": 92
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-07",
+      "loans": 2555,
+      "lateReturns": 83
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-10",
+      "loans": 3155,
+      "lateReturns": 110
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-11",
+      "loans": 3055,
+      "lateReturns": 99
+    },
+    {
+      "branch": "cedar",
+      "month": "2025-12",
+      "loans": 3035,
+      "lateReturns": 90
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-01",
+      "loans": 4050,
+      "lateReturns": 81
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-02",
+      "loans": 3920,
+      "lateReturns": 110
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-03",
+      "loans": 4210,
+      "lateReturns": 107
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-04",
+      "loans": 4070,
+      "lateReturns": 92
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-05",
+      "loans": 4075,
+      "lateReturns": 82
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-06",
+      "loans": 3990,
+      "lateReturns": 112
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-07",
+      "loans": 3720,
+      "lateReturns": 94
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-08",
+      "loans": 3970,
+      "lateReturns": 90
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-09",
+      "loans": 4440,
+      "lateReturns": 89
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-10",
+      "loans": 4720,
+      "lateReturns": 132
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-11",
+      "loans": 4820,
+      "lateReturns": 122
+    },
+    {
+      "branch": "eastgate",
+      "month": "2025-12",
+      "loans": 4620,
+      "lateReturns": 105
+    },
+    {
+      "branch": "maple",
+      "month": "2025-01",
+      "loans": 4785,
+      "lateReturns": 144
+    },
+    {
+      "branch": "maple",
+      "month": "2025-02",
+      "loans": 4708,
+      "lateReturns": 182
+    },
+    {
+      "branch": "maple",
+      "month": "2025-03",
+      "loans": 4628,
+      "lateReturns": 170
+    },
+    {
+      "branch": "maple",
+      "month": "2025-04",
+      "loans": 4546,
+      "lateReturns": 158
+    },
+    {
+      "branch": "maple",
+      "month": "2025-05",
+      "loans": 4464,
+      "lateReturns": 147
+    },
+    {
+      "branch": "maple",
+      "month": "2025-06",
+      "loans": 4379,
+      "lateReturns": 182
+    },
+    {
+      "branch": "maple",
+      "month": "2025-07",
+      "loans": 4291,
+      "lateReturns": 170
+    },
+    {
+      "branch": "maple",
+      "month": "2025-08",
+      "loans": 4204,
+      "lateReturns": 159
+    },
+    {
+      "branch": "maple",
+      "month": "2025-09",
+      "loans": 4122,
+      "lateReturns": 148
+    },
+    {
+      "branch": "maple",
+      "month": "2025-10",
+      "loans": 4043,
+      "lateReturns": 180
+    },
+    {
+      "branch": "maple",
+      "month": "2025-11",
+      "loans": 3966,
+      "lateReturns": 169
+    },
+    {
+      "branch": "maple",
+      "month": "2025-12",
+      "loans": 3895,
+      "lateReturns": 158
+    },
+    {
+      "branch": "willow",
+      "month": "2025-01",
+      "loans": 3380,
+      "lateReturns": 78
+    },
+    {
+      "branch": "willow",
+      "month": "2025-02",
+      "loans": 3235,
+      "lateReturns": 100
+    },
+    {
+      "branch": "willow",
+      "month": "2025-03",
+      "loans": 3445,
+      "lateReturns": 98
+    },
+    {
+      "branch": "willow",
+      "month": "2025-04",
+      "loans": 3450,
+      "lateReturns": 89
+    },
+    {
+      "branch": "willow",
+      "month": "2025-05",
+      "loans": 3270,
+      "lateReturns": 75
+    },
+    {
+      "branch": "willow",
+      "month": "2025-06",
+      "loans": 3175,
+      "lateReturns": 98
+    },
+    {
+      "branch": "willow",
+      "month": "2025-07",
+      "loans": 2930,
+      "lateReturns": 83
+    },
+    {
+      "branch": "willow",
+      "month": "2025-08",
+      "loans": 3100,
+      "lateReturns": 80
+    },
+    {
+      "branch": "willow",
+      "month": "2025-09",
+      "loans": 3590,
+      "lateReturns": 83
+    },
+    {
+      "branch": "willow",
+      "month": "2025-10",
+      "loans": 3615,
+      "lateReturns": 112
+    },
+    {
+      "branch": "willow",
+      "month": "2025-11",
+      "loans": 3660,
+      "lateReturns": 104
+    },
+    {
+      "branch": "willow",
+      "month": "2025-12",
+      "loans": 3470,
+      "lateReturns": 89
+    }
+  ]
+}

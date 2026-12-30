@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Neat content</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="content"></main>
+<script>
+(function () {
+  var root = document.getElementById('content');
+
+  function add(section, tag, text) {
+    var element = document.createElement(tag);
+    element.textContent = text;
+    section.appendChild(element);
+    return element;
+  }
+
+  function show(data) {
+    root.textContent = '';
+    ['en', 'es'].forEach(function (code) {
+      var c = data[code];
+      var section = document.createElement('section');
+      section.lang = code;
+
+      add(section, 'h1', c.name);
+      add(section, 'p', c.tagline);
+      add(section, 'p', c.about);
+
+      add(section, 'h2', 'Facts');
+      var facts = document.createElement('ul');
+      c.facts.forEach(function (fact) {
+        var item = document.createElement('li');
+        item.textContent = fact;
+        facts.appendChild(item);
+      });
+      section.appendChild(facts);
+
+      add(section, 'h2', 'Steps');
+      var steps = document.createElement('ol');
+      c.steps.forEach(function (step) {
+        var item = document.createElement('li');
+        add(item, 'strong', step.title);
+        add(item, 'p', step.text);
+        steps.appendChild(item);
+      });
+      section.appendChild(steps);
+
+      add(section, 'h2', c.requirements.title);
+      var needs = document.createElement('ul');
+      c.requirements.items.forEach(function (need) {
+        var item = document.createElement('li');
+        item.textContent = need;
+        needs.appendChild(item);
+      });
+      section.appendChild(needs);
+
+      add(section, 'h2', 'Download');
+      var link = add(section, 'a', c.download.label);
+      link.href = c.download.url;
+      add(section, 'p', c.download.note);
+
+      add(section, 'h2', c.honesty.title);
+      add(section, 'p', c.honesty.text);
+
+      add(section, 'h2', 'Questions');
+      c.questions.forEach(function (pair) {
+        add(section, 'h3', pair.q);
+        add(section, 'p', pair.a);
+      });
+
+      root.appendChild(section);
+    });
+  }
+
+  fetch('content.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Could not load content.json');
+      return response.json();
+    })
+    .then(show)
+    .catch(function (error) {
+      root.textContent = error.message;
+    });
+})();
+</script>
+</body>
+</html>

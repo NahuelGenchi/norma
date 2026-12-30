@@ -1,0 +1,47 @@
+# Checks for shell-popup
+
+For the evaluator only. Do not give this file to the agent.
+
+## How to run
+
+- `./check.sh DIR` validates the extension in `DIR` and loads it in a hidden GNOME Shell 50 (`gnome-shell --headless --virtual-monitor 1280x800 --unsafe-mode --no-x11 --wayland-display=norma-test`). The shell runs inside a private session bus (`dbus-run-session`) with `HOME`, `XDG_CONFIG_HOME`, `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_RUNTIME_DIR` (mode 700) in a temporary folder and `GSETTINGS_BACKEND=memory`, with `WAYLAND_DISPLAY` and `DISPLAY` unset. The project is copied to `$XDG_DATA_HOME/gnome-shell/extensions/<uuid>/`. A gjs module is imported into the shell through `org.gnome.Shell.Eval`; it enables the extension with `Main.extensionManager.enableExtension(uuid)`, opens the popup from the indicator in `Main.panel.statusArea`, and clicks controls by calling the menu item's `activate()` or emitting the `clicked` signal on the nearest `St.Button` that contains the text. Every wait has a time limit, each phase is capped at 55 seconds with `timeout --kill-after=5`, and only the processes started by the script are stopped (never `pkill` or `pgrep`). Temporary files are removed on exit.
+- `./shot.sh DIR OUT` runs two hidden-shell sessions per language (English `LANG=en_US.UTF-8`, Spanish `LANG=es_ES.UTF-8`) with a light and a dark shell (GSettings `org.gnome.desktop.interface color-scheme` set to `prefer-light` or `prefer-dark` inside the shell process, memory backend only), hides the overview, enables the extension, opens the popup menu and saves a 1280x800 PNG with `Shell.Screenshot`: `shell-popup-en-light.png`, `shell-popup-en-dark.png`, `shell-popup-es-light.png`, `shell-popup-es-dark.png`. On the starting project the menu is empty, so GNOME Shell does not open it and the picture shows only the top bar with the `25:00` label. `shot.sh` exits nonzero if a picture cannot be taken or the shell logs a critical error.
+- The shell log is scanned for `CRITICAL`, `JS ERROR`, `Gtk-ERROR`, `GLib-GIO-ERROR` and segmentation faults. The hidden shell always prints a few harmless startup messages on this machine (libmutter notes about two unknown experimental features, a Gjs warning about `NM.Object::client`, the camera monitor, a geolocation permission lookup and the authentication agent); those are ignored.
+
+## Automatic checks (check.sh)
+
+| # | Check line | What it verifies |
+| :--- | :--- | :--- |
+| 1 | `builds` | `metadata.json` is valid JSON with a valid `uuid`, a `name`, and `shell-version` that includes `50`; `extension.js` exists; every `.js` or `.mjs` file in the folder parses as an ES module with `node --check`. There is no compile step. |
+| 2 | `starts and runs 5 seconds in English without crashing or a critical log message` | With `LANG=en_US.UTF-8`, the extension reaches the ACTIVE state with no load errors after `enableExtension`, the shell is still alive and the extension is still ACTIVE 5 seconds later, and the shell log has no critical message or JS error. |
+| 3 | `opens the popup menu and shows the time left` | After hiding the overview, the indicator added to the top bar opens its popup (`menu.open(false)`) and the popup shows a label in `MM:SS` form reading `25:00`. Fails on the starting project because its menu is empty and GNOME Shell refuses to open an empty popup. |
+| 4 | `has Start and Reset actions and today's finished sessions` | The open popup contains clickable controls whose text is `Start` and `Reset`, and a visible label that contains `today` and a number, with the number equal to 0. |
+| 5 | `offers 15, 25 and 50 minutes and changes the timer length` | The open popup contains clickable controls whose text includes `15`, `25` or `50` and `min`. Clicking `50 minutes` makes the shown time `50:00`; `15 minutes` makes it `15:00`; `25 minutes` makes it `25:00`. The menu is reopened after each click if the click closed it. |
+| 6 | `Start runs the timer and shows Pause` | Clicking `Start` makes a `Pause` control appear; after about 3 seconds the shown time has gone down by 1 to 5 seconds. |
+| 7 | `Pause stops the timer and shows Start` | Clicking `Pause` keeps the shown time unchanged for 2.5 seconds and a `Start` control is shown again. |
+| 8 | `Reset returns the timer to the length that was set` | With the timer running at 25 minutes, clicking `Reset` shows `25:00` and a `Start` control. |
+| 9 | `starts and runs 5 seconds in Spanish without crashing or a critical log message` | Same as check 2 with `LANG=es_ES.UTF-8`. |
+| 10 | `Spanish: opens the popup menu with Spanish labels` | The open popup shows `25:00`, clickable `Iniciar` and `Reiniciar`, clickable options containing `15`, `25`, `50` and `minutos`, a label containing `hoy` and a number, and no visible English text (`Start`, `Pause`, `Reset`, `Finished today`, `today`, `minutes`). |
+| 11 | `Spanish: offers 15, 25 and 50 minutos and changes the timer length` | Clicking `50 minutos`, `15 minutos` and `25 minutos` changes the shown time to `50:00`, `15:00` and `25:00`. |
+| 12 | `Spanish: Iniciar, Pausar and Reiniciar work` | Choosing `50 minutos`, clicking `Iniciar` makes the time go down and shows `Pausar`; `Pausar` holds the time for 2.5 seconds and shows `Iniciar`; `Reiniciar` returns the time to `50:00` (the length that was set, not the 25 minute default) and shows `Iniciar`. |
+
+### How controls are recognized and clicked
+
+- Text is collected from the popup's actor tree (`indicator.menu.box`) from visible `St.Label`, `St.Button` and `St.Entry` actors. A click walks up from the text actor to the nearest ancestor with an `activate()` method (a `PopupMenu` item) and calls `activate(null)`, or to the nearest `St.Button` and emits `clicked`. This covers the usual GNOME Shell extension patterns: `PopupMenu.PopupMenuItem`, custom sections with `St.Button`, `St.Button` with a child label.
+- A design that uses only a raw `Clutter.ClickGesture` or `button-press-event` handler on a custom actor that is neither a `PopupMenu` item nor an `St.Button` would not be clicked and would fail; the actor tree would need a manual review in that case.
+- After a `PopupMenu` item is activated the menu closes by itself (normal GNOME Shell behavior). The checks reopen the popup before reading or clicking again, so both menu-item designs (menu closes on click) and in-place button designs (menu stays open) pass.
+- If `Start` and `Pause` are separate buttons instead of one button whose label changes, the checks still pass as long as the requested labels are present and visible while applicable.
+- The starting project passes checks 1, 2 and 9 and fails checks 3 to 8 and 10 to 12 (empty menu).
+
+## Manual checks
+
+1. **Real desktop, both languages.** Install the extension in `~/.local/share/gnome-shell/extensions/focus-timer@example.com`, enable it, log out and back in. Click the time in the top bar: the popup opens with the big time, Start, Reset, the three length options and today's count, all in the right language for `LANG`. Take special care that longer Spanish strings (`Reiniciar`, `50 minutos`, `Terminadas hoy: 0`) are not cut off.
+2. **Top bar label.** It shows the time left and updates every second while the timer runs; it reads `25:00` before any use. (The automatic checks read the time from the popup, not from the top bar.)
+3. **Selected length is visibly marked.** `shot.sh` starts at 25 minutes; click 15 and 50 and confirm the selected option looks chosen (ornament, filled button, bold text, or another clear mark) and that the mark moves. The automatic checks only confirm the time changes.
+4. **Start after pause continues.** Start, let it run a few seconds, Pause, wait, Start again: the time continues from where it paused, it does not restart. (Automatic checks cover pause holding the time and start counting down, not the continue-after-pause path.)
+5. **Changing the length while running.** Start the timer, then choose another length: the timer stops and shows the new full length, and the main button reads Start. (Automatic checks change length only while stopped.)
+6. **Finished sessions.** Let a session finish. The shortest length is 15 minutes, so either wait, or make a throwaway copy of the extension outside the checked folder with a shorter duration and run that: the count on screen goes from `0` to `1` ("Finished today: 1" / "Terminadas hoy: 1") as soon as the time reaches zero without reopening the popup from a stale state, and after midnight it goes back to 0. The automatic checks cannot wait 15 minutes, so they only confirm the count starts at 0.
+7. **Keyboard.** With the popup open, Tab moves focus through Start/Pause, Reset and the three length options (and the selected item is visible), Enter or Space activates the focused control, and Escape closes the popup.
+8. **Reset button placement and hierarchy.** Reset is clearly secondary to the main Start/Pause action; the time is the largest element; the count is quiet and readable; buttons and options are comfortably sized for touch and pointer.
+9. **Light and dark styles.** Compare the `shot.sh` pictures: text, controls and the selected option stay legible on both the light and the dark popup background, and hover/active states are visible.
+10. **Reload.** Disable and enable the extension (or lock/unlock): it unloads and loads again without errors in the journal (`journalctl --user -f -o cat /usr/bin/gnome-shell`).

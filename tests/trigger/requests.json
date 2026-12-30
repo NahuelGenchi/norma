@@ -1,0 +1,122 @@
+[
+  {
+    "id": "web-settings-page",
+    "should_open": true,
+    "project": "web",
+    "request": "Add a new settings page to the web app where people can change their display name, language and notification preferences."
+  },
+  {
+    "id": "web-home-restyle",
+    "should_open": true,
+    "project": "web",
+    "request": "Dale un aire nuevo a la página de inicio del sitio: quiero que se vea más limpia y moderna sin cambiar el contenido."
+  },
+  {
+    "id": "web-footer-alignment",
+    "should_open": true,
+    "project": "web",
+    "request": "The buttons in the footer of the web app are not lined up with the text above them. Can you fix the CSS so they line up on every screen width?"
+  },
+  {
+    "id": "gtk-preferences-window",
+    "should_open": true,
+    "project": "gtk",
+    "request": "Create a preferences window for the GTK app with switches for automatic updates and a dropdown to pick the date format."
+  },
+  {
+    "id": "shell-battery-popup",
+    "should_open": true,
+    "project": "shell",
+    "request": "Necesito un menú emergente para la extensión de GNOME Shell que muestre el estado de la batería y un botón para suspender el equipo."
+  },
+  {
+    "id": "game-pause-menu",
+    "should_open": true,
+    "project": "game",
+    "request": "Add a pause menu to the game with Continue, Restart and Quit, and make sure it works with both the keyboard and the mouse."
+  },
+  {
+    "id": "web-html-report",
+    "should_open": true,
+    "project": "web",
+    "request": "Genera un informe en HTML con la tabla de ventas mensuales y un gráfico de barras que se pueda abrir sin conexión."
+  },
+  {
+    "id": "web-interface-wording",
+    "should_open": true,
+    "project": "web",
+    "request": "The wording on the checkout page is confusing. Rewrite the labels and the error messages so people understand what each field is for."
+  },
+  {
+    "id": "web-dark-theme",
+    "should_open": true,
+    "project": "web",
+    "request": "Add a dark theme to the web app that follows the system setting by default, with a toggle in the header to override it."
+  },
+  {
+    "id": "game-game-over-review",
+    "should_open": true,
+    "project": "game",
+    "request": "Take a look at the game over screen and tell me what is wrong with the layout and the contrast, then fix it."
+  },
+  {
+    "id": "web-failing-unit-test",
+    "should_open": false,
+    "project": "web",
+    "request": "The unit test for the price formatter in the web project fails. Find out why and make it pass without changing what the test expects."
+  },
+  {
+    "id": "web-sql-query",
+    "should_open": false,
+    "project": "web",
+    "request": "Escribe una consulta SQL que devuelva los diez clientes con más pedidos del último año, ordenados de mayor a menor."
+  },
+  {
+    "id": "web-log-parser",
+    "should_open": false,
+    "project": "web",
+    "request": "Write a script that reads the server log file and counts how many requests returned a 500 error per day."
+  },
+  {
+    "id": "game-build-script",
+    "should_open": false,
+    "project": "game",
+    "request": "Add a build script that copies the game files into a dist folder and packs them into a zip archive."
+  },
+  {
+    "id": "web-readme-fix",
+    "should_open": false,
+    "project": "web",
+    "request": "The README still mentions the old port for the local server. Update it to the port the server actually uses now."
+  },
+  {
+    "id": "web-rename-function",
+    "should_open": false,
+    "project": "web",
+    "request": "Rename the function formatPrice to formatCurrency everywhere in the web project, including its test, and keep the behavior identical."
+  },
+  {
+    "id": "web-api-endpoint",
+    "should_open": false,
+    "project": "web",
+    "request": "Add an API endpoint that returns the total number of open carts as JSON, and include a test for it."
+  },
+  {
+    "id": "gtk-race-condition",
+    "should_open": false,
+    "project": "gtk",
+    "request": "There is a race condition in the GTK code when the window closes while a background task is still running. Fix it without changing anything the user sees."
+  },
+  {
+    "id": "game-loop-performance",
+    "should_open": false,
+    "project": "game",
+    "request": "Optimiza el bucle del juego para que consuma menos CPU en equipos lentos, sin cambiar cómo se ve ni cómo se juega."
+  },
+  {
+    "id": "gtk-stack-trace",
+    "should_open": false,
+    "project": "gtk",
+    "request": "Explícame esta traza de pila del programa GTK y dime en qué función se produce el fallo:\n\n#0  gtk_window_destroy (window=0x55d1c2a4e0f0)\n#1  notes_on_close (win=0x55d1c2a4e0f0, user_data=0x0)\n#2  g_closure_invoke (closure=0x55d1c2b1a300)\n#3  g_main_context_dispatch (context=0x55d1c2c0a010)"
+  }
+]

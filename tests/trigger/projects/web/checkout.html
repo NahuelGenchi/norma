@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Harborlight Coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Harborlight Coffee</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#beans">Beans</a>
+      <a href="/#subscription">Subscription</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <button class="cart-button" type="button">
+      Cart <span id="cart-count">0</span>
+      <span class="cart-total" id="cart-total">$0.00</span>
+    </button>
+  </header>
+
+  <main class="checkout">
+    <h1>Checkout</h1>
+    <p class="lede">Ground beans ship within two days. Whole beans are roasted to order.</p>
+
+    <form id="checkout-form" class="checkout-form" novalidate>
+      <div class="field">
+        <label for="full-name">Reference</label>
+        <input id="full-name" name="full-name" type="text" autocomplete="name">
+        <p class="field-hint">As shown on the document.</p>
+      </div>
+
+      <div class="field">
+        <label for="email">Dispatch target</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <p class="field-hint">We send the receipt here.</p>
+      </div>
+
+      <div class="field">
+        <label for="promo">Code</label>
+        <input id="promo" name="promo" type="text">
+        <p class="field-hint">Leave blank if none.</p>
+      </div>
+
+      <div class="field">
+        <label for="grind">Format</label>
+        <select id="grind" name="grind">
+          <option value="whole">Whole</option>
+          <option value="ground">Ground</option>
+        </select>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button class="primary" type="submit">Continue</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-copy">
+      <p class="footer-title">Harborlight Coffee</p>
+      <p>14 Wharf Lane, Portland, Maine</p>
+      <p>Open weekdays from 7 to 17, weekends from 8 to 16.</p>
+    </div>
+    <div class="footer-actions">
+      <button type="button">Read our story</button>
+      <button type="button">Contact us</button>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

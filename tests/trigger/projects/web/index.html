@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborlight Coffee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Harborlight Coffee</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#beans">Beans</a>
+      <a href="#subscription">Subscription</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <button class="cart-button" type="button">
+      Cart <span id="cart-count">0</span>
+      <span class="cart-total" id="cart-total">$0.00</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Roasted in small batches</p>
+      <h1>Coffee that tastes like the harbor at sunrise.</h1>
+      <p class="lede">Three blends, roasted every Tuesday and shipped within two days.</p>
+      <button class="primary" type="button" id="add-featured" data-price="1450">Add Sunrise Blend to cart</button>
+    </section>
+
+    <section id="beans" class="beans" aria-labelledby="beans-title">
+      <h2 id="beans-title">This week's beans</h2>
+      <ul class="bean-list">
+        <li class="bean-card">
+          <h3>Sunrise Blend</h3>
+          <p>Bright and citric, with a hint of apricot.</p>
+          <button type="button" class="add" data-price="1450">Add to cart</button>
+        </li>
+        <li class="bean-card">
+          <h3>Fog Line Decaf</h3>
+          <p>Caramel and cocoa, gentle enough for the evening.</p>
+          <button type="button" class="add" data-price="1300">Add to cart</button>
+        </li>
+        <li class="bean-card">
+          <h3>Breakwater Espresso</h3>
+          <p>Dense and chocolatey, built for milk.</p>
+          <button type="button" class="add" data-price="1550">Add to cart</button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="subscription" class="subscription">
+      <h2>Never run out</h2>
+      <p>A bag every two weeks, pause or skip whenever you like.</p>
+      <a class="text-link" href="checkout.html?plan=subscription">Start a subscription</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-copy">
+      <p class="footer-title">Harborlight Coffee</p>
+      <p>14 Wharf Lane, Portland, Maine</p>
+      <p>Open weekdays from 7 to 17, weekends from 8 to 16.</p>
+    </div>
+    <div class="footer-actions">
+      <button type="button">Read our story</button>
+      <button type="button">Contact us</button>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "uuid": "focus-timer@example.com",
+  "name": "Focus Timer",
+  "description": "A focus timer for the top bar.",
+  "shell-version": ["50"],
+  "version": 1
+}

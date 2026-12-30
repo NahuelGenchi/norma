@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Boat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage">
+    <canvas id="river" role="img" aria-label="River with a paper boat"></canvas>
+
+    <div id="hud" class="hud" hidden>
+      <span class="hud-item"><span class="hud-label" data-i18n="score">Score</span> <span id="score">0</span></span>
+      <span class="hud-item"><span class="hud-label" data-i18n="best">Best</span> <span id="best">0</span></span>
+    </div>
+
+    <section id="title-screen" class="screen" aria-labelledby="game-title">
+      <div class="card">
+        <h1 id="game-title" data-i18n="title">Paper Boat</h1>
+        <p class="tagline" data-i18n="tagline">Steer the little boat down the river and dodge the rocks.</p>
+        <button id="play-button" class="primary-button" type="button" data-i18n="play">Play</button>
+        <p class="hint" data-i18n="controls">Arrow keys or A D to steer. Esc or P to pause.</p>
+      </div>
+    </section>
+
+    <section id="over-screen" class="screen" aria-labelledby="over-title" hidden>
+      <div class="card">
+        <h2 id="over-title" data-i18n="gameOver">Game over</h2>
+        <p class="score-line"><span data-i18n="yourScore">Score</span>: <strong id="final-score">0</strong></p>
+        <button id="again-button" class="primary-button" type="button" data-i18n="playAgain">Play again</button>
+      </div>
+    </section>
+
+    <div id="pause-screen" class="pause-backdrop" hidden>
+      <p class="pause-title" data-i18n="paused">Paused</p>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "uuid": "desk-status@example.org",
+  "name": "Desk Status",
+  "description": "Shows a small icon in the top bar.",
+  "shell-version": ["48", "49", "50"],
+  "version-name": "0.2"
+}
