@@ -1,19 +1,66 @@
 # Websites and web apps
 
-Open this with `SKILL.md` when the job is a website or a web app. It adds browser-specific detail on layout, CSS, forms, tables, states, native controls, motion, two languages, and landing pages. The project's tokens, components, and brand come first.
+Open this with `SKILL.md` when the job is a website or a web app. It starts with what a finished page and a finished working screen look like, then adds browser detail on layout, CSS, forms, tables, states, native controls, motion and two languages. The project's tokens, components, and brand come first.
+
+## What finished looks like
+
+### A page for visitors
+A page that presents a project, a place, a service or an event reads as a stack of full-width bands, each with its own surface. A good default order, using only sections the content really has:
+
+1. **Header and opening band**, on the main color or a strong tint of it. Name or logo mark and the language or menu controls on top. Below, two columns: on the left the title (44 to 64px), one line that says what it is, a short text, and the main button; on the right the large picture, about 40 to 50% of the width and at least 320px high.
+2. **Key facts** on a light tint: cards with an icon each, or figures set large with small labels.
+3. **How it works or what is offered**: numbered steps or cards on a different tint, each with a small drawing in the same style as the large picture.
+4. **Details in two columns**: needs, hours or a list with check marks on one side, and on the other a panel filled with the main color that repeats the main action.
+5. **An honest note**, such as "No reviews yet", in its own tinted panel with an icon.
+6. **Questions** as cards or `<details>` rows in two columns.
+7. **A footer band** in the darkest color of the page, with the name and the main link.
+
+Give each band 64 to 96px of padding above and below on a desktop and 40 to 56px on a phone. No two neighboring bands share a background.
+
+```css
+.band { padding-block: clamp(2.5rem, 6vw, 6rem); }
+.band--main { background: var(--main); color: var(--on-main); }
+.band--tint { background: var(--tint-1); }
+.band--second { background: var(--tint-2); }
+.opening { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 56rem) { .opening { grid-template-columns: 1.1fr 1fr; } }
+.opening svg { width: 100%; height: auto; min-height: 20rem; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; }
+```
+
+### A working screen
+A list of loans, tickets, repairs or rooms that people work with all day:
+
+1. **A header band** in the main color with the name of the place, the screen's title, today's date, and a small drawing or mark from the trade.
+2. **Counts as large tiles or tabs** that also filter: number at 28 to 36px, label, and the status color with its icon. The selected one is filled.
+3. **One toolbar row**: search with an icon and its shortcut key shown, filters, sort.
+4. **The list** as rows or cards, 56 to 88px high. The status is the first thing in each row: a filled label or block with an icon and a word. Then the name in bold with the person below it, then the date with how late or how soon it is, then the actions, with the likely next one filled and the others outlined.
+5. Late rows carry a tint across the whole row, and finished ones step back. A row is never only gray text on white.
+
+### Drawing the picture
+You can draw it yourself in inline SVG, and it should look made, not sketched:
+
+- Pick one object or small scene from the subject: a stack of folders with letters coming out, a bicycle on a repair stand, a wall of tools, a map of the block.
+- Build it from filled shapes in four to six colors of the page: a large base shape, two or three objects that overlap it, and small details such as labels, stamps, handles or screws. Add one darker shade per object for depth.
+- Use one style everywhere: same corner rounding, same line weight if there are lines, same light side. Icons in cards are small relatives of the large picture, 40 to 56px, on a tinted tile.
+- Give it a `viewBox`, let it scale, use the page's custom properties for its colors so dark mode follows, and give it a short text alternative or hide it from screen readers if the text already says it.
+- Look at it at full size. If you cannot tell what it is in one second, simplify the shapes and draw it bigger.
+
+Not when: the project has real photos, screenshots or an illustrator's work. Use those, large.
 
 ## Page width and layout
 
-- Use one shared page width everywhere: `--page: 72rem` (1152px) and `width: min(100% - 2rem, var(--page)); margin-inline: auto;` on a `.page` wrapper. Full-bleed bands keep their background across the viewport; their inner content uses the same wrapper. Do not give each section its own max-width.
+- Use one shared page width everywhere: `--page: 74rem` (1184px) and `width: min(100% - 2rem, var(--page)); margin-inline: auto;` on a `.page` wrapper. Full-bleed bands keep their background across the viewport; their inner content uses the same wrapper. Do not give each section its own max-width.
 - Cap running text at `max-inline-size: 68ch`, which lands near 45 to 80 characters a line in common text faces. On a 360px phone, 16px side margins and 16px text leave about 40 to 45 characters; that is expected, so do not shrink body text below 16px to chase the count.
 - Build fluidly with `grid` and `repeat(auto-fill, minmax(min(16rem, 100%), 1fr))`, `flex-wrap: wrap` for chip and button groups, `clamp()` for display headings, and `min()` or `max()` instead of breakpoint jumps. Let content decide card columns; use media queries for page-level structure, print, and user preferences, and container queries for components.
 - Use a container query when one component sits in both a narrow sidebar and a wide main column: set `container-type: inline-size` on its wrapper, then `@container (min-width: 40rem) { ... }` for its inner layout. Name containers with `container-name` when queries would otherwise match the wrong ancestor.
-- At 360px: keep 16px side padding, one column, no element wider than its parent, and put wide tables and code blocks in their own scroll wrapper. Add `overflow-wrap: anywhere` to places that receive user text such as names, slugs, and file paths. Use `width: 100%`, not `100vw`, so the vertical scrollbar does not cause sideways scroll.
-- On a phone, drop decorative images, duplicate navigation, and secondary metadata. Move primary navigation into a menu button or bottom bar, filters into a labeled disclosure or sheet, and secondary row actions into a menu. Keep the primary action and search visible. Move useful content below rather than hiding it.
+- Give the children of a grid or a flex row `min-width: 0`. Without it, a table or a long word inside pushes the whole page wider than the phone.
+- At 360px: keep 16px side padding, one column, figure tiles two to a row, no element wider than its parent, and put wide tables and code blocks in their own scroll wrapper. Add `overflow-wrap: anywhere` to places that receive user text such as names, slugs, and file paths. Use `width: 100%`, not `100vw`, so the vertical scrollbar does not cause sideways scroll.
+- On a phone, keep the large picture at a smaller size, below the title, and drop duplicate navigation and secondary metadata. Move primary navigation into a menu button or bottom bar, filters into a labeled disclosure or sheet, and secondary row actions into a menu. Keep the primary action and search visible. Move useful content below rather than hiding it.
 - Not when: the product is an explicitly desktop-only console. Then set a minimum supported width, keep the layout usable above it, and show a short message below it instead of a broken grid.
 
 ```css
-:root { --page: 72rem; --measure: 68ch; }
+:root { --page: 74rem; --measure: 68ch; }
 .page { width: min(100% - 2rem, var(--page)); margin-inline: auto; }
 .prose { max-inline-size: var(--measure); }
 .cards {
@@ -28,8 +75,8 @@ Open this with `SKILL.md` when the job is a website or a web app. It adds browse
 
 ## Type and color in CSS
 
-- Name a small type scale as custom properties on `:root`, for example `--text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 1.75rem`. Components use the step names, never one-off sizes. Set line-height around 1.5 for body copy and 1.15 to 1.25 for headings.
-- Define color roles once: `--bg`, `--surface`, `--text`, `--muted`, `--border`, `--accent`, `--danger`, and `--focus`. Light and dark mode change the values behind those same names, never the names.
+- Name a small type scale as custom properties on `:root`, for example `--text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 2rem; --text-title: clamp(2.5rem, 1.8rem + 3vw, 4rem)`. Components use the step names, never one-off sizes. Set line-height around 1.5 for body copy and 1.15 to 1.25 for headings.
+- Define color roles once: `--bg`, `--surface`, `--main` and `--on-main`, `--second`, `--tint-1` and `--tint-2` for bands, `--text`, `--muted`, `--border`, `--danger`, and `--focus`. Light and dark mode change the values behind those same names, never the names.
 - Set `color-scheme: light dark` on `:root` and use `light-dark(light, dark)` for values so native controls, scrollbars, and form fields follow the theme too. For a manual switch, add `:root[data-theme="light"] { color-scheme: light; }` and `:root[data-theme="dark"] { color-scheme: dark; }`; every `light-dark()` value and native control follows the chosen scheme.
 - Start with a system stack such as `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; it loads instantly and matches the operating system. For one brand face, self-host WOFF2 with `@font-face`, `font-display: swap` (or `optional` for decorative faces), a matching fallback stack, and only the weights in use (usually 400 and 600). Subset Latin plus Spanish accents and preload only the face used above the fold.
 - Check contrast on the final rendered colors in both themes, against the limits in `SKILL.md`: read the computed pair with the browser inspector or a contrast calculator, after compositing transparent colors over their real background. For text over an image, sample the lightest and darkest pixels behind the text and add a solid or gradient scrim if the ratio fails. Check placeholder text, muted metadata, disabled controls, links in visited and hover states, error text on its tinted background, and the focus ring.
@@ -41,7 +88,7 @@ Open this with `SKILL.md` when the job is a website or a web app. It adds browse
   --bg: light-dark(#ffffff, #101114);
   --text: light-dark(#1a1c20, #eceef2);
   --accent: light-dark(#0b57d0, #9ec1ff);
-  --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 1.75rem;
+  --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 2rem;
 }
 body { margin: 0; background: var(--bg); color: var(--text); font-size: var(--text-base); line-height: 1.5; }
 ```
@@ -135,11 +182,11 @@ date.format(new Date("2026-12-31T12:00:00Z")); // "31 de diciembre de 2026"
 
 ## Landing and project pages
 
-- Say what the thing is in the first line, in plain nouns: "Facturación y cobros para talleres mecánicos", not "La plataforma definitiva". A product name alone is not a headline; follow it with one sentence about who it is for and what it does. Keep the main action close to that line.
-- Show the real product: an actual screenshot, a short recording, or a live demo of the interface, with example data marked "Datos de ejemplo" or "Ejemplo". Crop or annotate one real screen at a readable size instead of decorating it with generic illustrations or abstract dashboards. Write alt text that says what the screen shows.
-- Do not invent proof: no made-up customer logos, testimonials, star ratings, user counts, awards, or "trusted by" rows. Use real figures with a date and source, or leave the section out and show the product instead. For open-source project pages, state what it does, supported platforms, real status, and the actual install or run steps that work from a clean checkout; no invented download numbers.
-- Do not default to hero, three icon cards, testimonials, pricing, call to action. Order sections by what a visitor needs to decide: what it is, see it work, cost or requirements, how to start. A service page may lead with hours, area, and booking; a tool page with a live demo and price; a project page with the install command and status. Keep one memorable element, usually the product or a real figure, and keep the surrounding controls quiet.
-- Not when: a campaign or narrative page needs a story order. Keep the first line plain and the real product visible early, and cut any proof section that has no real material.
+- Say what the thing is in the first line, in plain nouns: "Facturación y cobros para talleres mecánicos", not "La plataforma definitiva". A product name alone is not enough; follow it with one sentence about who it is for and what it does, and the main action.
+- Show the real product when there is one: a screenshot, a short recording or a live demo with example data marked "Datos de ejemplo". When there is no picture of it, draw what it works with, as described at the top of this file. Never leave the opening as text alone.
+- Do not invent proof: no made-up customer logos, testimonials, star ratings, user counts, awards or "trusted by" rows. Use real figures with a date and source, or say plainly that there are none yet.
+- Order the sections by what a visitor needs to decide: what it is, see it, cost or needs, how to start. Repeat the main action once near the end.
+- Not when: a campaign or a story page needs its own order. Keep the first line plain and the picture early.
 
 ## Before you finish
 
@@ -154,4 +201,5 @@ Answer yes or no for each by looking at the rendered page, not at the code alone
 7. Can every action be reached and used by keyboard with native elements, a visible `:focus-visible` ring, and a dialog that closes on Escape and returns focus to its opener?
 8. Do animations use `transform` or `opacity` in 300ms or less and disappear under reduced motion while the state change stays clear?
 9. Does the language switch survive refresh, Back, and shared links, set `lang`, and format numbers and dates with `Intl`?
-10. Does the landing or project page say what it is in the first line, show the real product, and contain no invented proof?
+10. Does a visitor page say what it is in the first line, show a large picture from the subject, and contain no invented proof?
+11. In a thumbnail of the whole page, can you see the picture, at least three different surfaces, and cards or rows with icons, numbers or status colors?

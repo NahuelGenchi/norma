@@ -2,6 +2,21 @@
 
 Use this file when the work is a report, a table or a chart that people read to understand or decide something: research summaries, financial or operations reports, survey results, dashboards read rather than operated. It does not cover a product screen that happens to show a number, such as a counter or a status badge; SKILL.md is enough there. The project's own report template, chart library and brand come first.
 
+## What finished looks like
+
+A report that a busy reader opens on a screen should look like a designed page, not a printout. Build it from these parts, in this order:
+
+1. **A header band** in the main color or a strong tint, across the full width: the title, the period, who it is about, and a small mark or drawing from the subject. The summary sits in it or right below it, at 18 to 20px.
+2. **Three or four figure tiles** in a row: a small label, the number at 32 to 44px, and one line that says what it is compared with. Tint the good one and the bad one with their status colors; leave the others neutral.
+3. **The answer panel**: the question as a heading, the answer in one bold sentence on a tinted strip, and the main chart at full panel width or beside a second chart that shows the same story over time. Charts use the color of the subject and of the status, at a good size: at least 280px high.
+4. **The tables**, each in its own white panel on a lightly tinted page, 24px of padding, with a tinted header row, a tinted total row, and the row or column the report is about highlighted. Small bars inside a column help to compare it.
+5. **The smaller facts** side by side in two columns: tiles or small cards, one for each place, person or team.
+6. **Notes** about missing data in a tinted strip next to the table they explain, with an icon and a word.
+
+Page width is 1100 to 1240px. Between panels leave 24 to 32px. On a phone, the figure tiles go two to a row, each panel keeps 16px of padding and has `min-width: 0`, and only the table's own wrapper scrolls sideways, never the page. On paper, keep the tints pale and the borders thin so it still prints well.
+
+Not when: the report is a legal or academic document with a set format, or the owner asked for plain pages.
+
 ## Put the answer first
 
 - Open with the finding in one or two sentences, then the evidence that supports it (the chart, the table or the three numbers that matter), then detail and method. Definitions, sample details and calculation notes go at the end, not between the reader and the answer.
@@ -18,8 +33,9 @@ Use this file when the work is a report, a table or a chart that people read to 
 - Put the unit in the header, not in every cell: "Ingresos (millones de ARS)", "Share (%)", "Orders". Repeating "$ 48,2" down a column whose header already names ARS is noise. Name the currency in the header (ARS, USD) when readers could confuse a bare $ with another currency.
 - Use `<th scope="col">` for column headers and `<th scope="row">` for the name in each row. Put totals in `<tfoot>` on a row with a 2px top border, computed from unrounded values. Never add up averages or rates; add percentages only when they are parts of the same whole.
 - Sort rows by the measure the question is about: largest first for a ranking, chronological for periods, alphabetical only when lookup by name is the task. State the order in the caption when it is not obvious.
+- A wide table has to fit its panel. With more than about ten columns, use short column names, 13 to 14px text and 6px of side padding, and drop columns that a chart already shows. Look at the last column on a 1280px screen and on A4 in every language, because Spanish headers are longer; nothing may be cut or hidden behind a scroll there. The sideways scroll is only for phones.
 - Keep tables short enough to scan. Past about 15 or 20 rows, show the top rows and group the rest into "Others", or move the full list to an appendix. A table is for comparing values, not for storing everything.
-- No boxes inside boxes: separate rows with one light horizontal rule, not a grid of cell borders, zebra stripes plus borders, or a bordered card around each block. Never put a table inside a bordered table cell.
+- Inside a table, separate rows with one light horizontal rule, not a grid of cell borders. The panel around the table, the tinted header and the highlighted row give it its shape.
 - Let long names wrap at spaces instead of cutting them off. Do not use `text-overflow: ellipsis` in a table; it hides the person or region being compared. Do not put `overflow-wrap: anywhere` on every cell either: in a tight column it splits ordinary names mid-word (Patagonia can break as "Patag" and "onia"). Use it only on cells that hold unbroken codes or identifiers (`.code` below).
 
 A Spanish table with a total and a missing value:
@@ -72,8 +88,8 @@ tfoot th, tfoot td { border-top: 2px solid #1a1a1a; border-bottom: 0; font-weigh
 - Match the chart to the question. Change over time takes a line chart, with bars only for a few periods. Comparison across categories takes bars, horizontal when names are long or there are more than about six. A share of a whole takes one stacked bar or a 100% bar; a pie only for two or three slices when "about half" is the point. A relation between two measures takes a scatter plot. More than four lines on one chart is usually a table or small multiples.
 - Bars start at zero on the value axis; a bar cut off at 40% makes a 10% difference look huge. Lines may start near the data range when zero is far away and meaningless for the measure (temperature, an index, a price over one month), but label the first tick so the start is visible, keep ticks round, and do not narrow the range just for drama. Both axes carry a label with units.
 - Label directly before using a legend. Put the series name at the end of its line in the same color, 12px or more, a few pixels from it, or the value at the end of each bar, and drop the legend. Use a legend only when direct labels collide, and then order it to match the marks. A reader should not have to bounce between a color key and the chart.
-- One color leads, the rest stay gray. Give the series the finding is about the accent color and draw the others in two or three grays. Do not give every category its own bright hue, and never let color be the only difference: add the direct label, distinct markers, dashed line styles or patterns. On paper the fills must still differ in lightness: #1a5fb4 has grayscale value 84 and #9a9a9a has 154, so the leading bar stays distinct in grayscale.
-- Lines are 2px, markers at least 8px across, bars 16 to 24px thick with 8px between groups, axis and tick labels at least 12px on screen and 9pt on paper. Use light, few grid lines and no 3D, shadows or gradients. Do not put two y-axes in one chart; if two measures need different scales, use two charts stacked or side by side.
+- Color carries the finding. The series the finding is about gets the strongest color, a second color marks the opposite or the best one, and the rest use softer tints of the page's color or gray. Never let color be the only difference: add the direct label, distinct markers, dashed line styles or patterns. On paper the fills must still differ in lightness: #1a5fb4 has grayscale value 84 and #9a9a9a has 154, so the leading bar stays distinct in grayscale.
+- Lines are 2px, markers at least 8px across, bars 16 to 24px thick with 8px between groups, axis and tick labels at least 12px on screen and 9pt on paper. Use light, few grid lines and no 3D. Round the ends of bars a little and fill the space: a chart that takes a third of its panel looks lost. Do not put two y-axes in one chart; if two measures need different scales, use two charts stacked or side by side.
 - Missing points stay missing: set them to null and leave a gap in the line, do not connect across the gap and never plot them as zero. Keep point markers visible so gaps show, and add a note when the reason (no data, not measured) changes the reading. A bar with no data gets a text label, not a zero-height bar that looks like zero.
 - Every chart has a text version of the finding for screen readers and for anyone who cannot see it: a `<figure>` with a `<figcaption>` that states the finding and its numbers, and on the chart `role="img"` with an `aria-label` that gives the values. For an SVG, put `<title>` and `<desc>` inside it and reference both with `aria-labelledby`; for a complex chart, add a visually hidden data table next to the chart, not inside the `role="img"` element.
 
@@ -143,7 +159,7 @@ day.format(new Date('2026-12-31T12:00:00Z')); // "31 de diciembre de 2026"
 ## Tone
 
 - Write plain claims that the data supports and say how far they reach: "Online orders rose 18% in 2026, after two flat years", not "Online orders exploded". Verbs such as soared or plummeted fit only when the number itself is extreme, and even then the number says it better.
-- Do not decorate a report with icons beside headings, colored callout boxes, exclamation marks or urgency words. One number set large can carry the main point; do not repeat the same figure in a row of cards.
+- Every tile, strip and icon says something true from the data. No exclamation marks or urgency words, and no number shown twice in the same row of tiles.
 - Do not invent precision, causes or comparisons. "About a third" or "32%" when the survey's margin is several points; "sales rose after the change" when the data shows order but not cause; every projection labeled as an estimate or forecast. Compare periods of equal length.
 - Keep the same words for fact, estimate and missing data throughout, and put source, period, sample and calculation in one short method note at the end.
 
@@ -161,3 +177,4 @@ Answer yes to each by looking at the result:
 8. Do all numbers, currencies, percents and dates follow one explicit locale, with one grouping style and the right time zone?
 9. On the printed PDF, are the controls hidden, table headers repeated, rows and charts whole, and links readable on paper?
 10. In grayscale, does the leading series still stand apart and is all text readable?
+11. In a thumbnail of the whole page, can you see the header band, the figures, the main chart and separate panels, with no half-empty rows?
