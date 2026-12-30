@@ -12,6 +12,7 @@ Every trigger run and every design build calls a real tool signed in as the pers
 | :--- | :--- |
 | [`trigger/`](trigger/) | Twenty requests and the runner that measures whether an agent opens Norma without being asked (issue #12) |
 | [`tasks/`](tasks/) | Six made-up design tasks, their starting projects and their checks, used by the blind design test (issue #13) |
+| [`blind/`](blind/) | Builds each task with and without Norma, makes the page for picking the better of two unlabeled results, and scores the picks (issue #13) |
 | [`lib/`](lib/) | Shared helpers: the sealed box, the browser, and the detector of an opened skill |
 
 ## Trigger requests
@@ -79,7 +80,7 @@ All three run inside the sealed box from [`tests/lib/sandbox.mjs`](lib/sandbox.m
 
 Some tasks also have small `check.mjs` and `shot.mjs` helpers that `check.sh` and `shot.sh` call. Shared browser helpers live in `tests/lib/`.
 
-To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, set up the skill and global rule as the trigger runner does; for a baseline build, leave both out. The blind test builds each task in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
+The blind test runs them with `tests/blind/build.mjs`, then `pairs.mjs` and `score.mjs`; each prints its options with `--help`. To run a task by hand, copy its `start/` folder to a fresh temporary folder, give the agent the text of `request.md` there, then run `check.sh` and `shot.sh` on that folder. For a Norma build, set up the skill and global rule as the trigger runner does; for a baseline build, leave both out. The blind test builds each task in Claude Code, OpenCode and Antigravity, with and without Norma: six tasks, three tools and two conditions give 36 builds and 18 pairs. The owner picks the better result of each pair without knowing which side used Norma.
 
 ## Pass marks
 
