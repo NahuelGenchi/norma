@@ -936,7 +936,8 @@ function contrastInPage() {
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) {
-            if ((walker.currentNode.textContent || '').trim()) nodes.push(walker.currentNode);
+            // A lone separator such as a dot carries no words to read.
+            if (/[\p{L}\p{N}]/u.test(walker.currentNode.textContent || '')) nodes.push(walker.currentNode);
         }
         for (const node of nodes) inspect(node);
     } finally {

@@ -345,9 +345,13 @@ main { max-width: 1440px; margin: 0 auto; padding: 12px 16px 40px; }
   background: var(--surface);
   cursor: zoom-in;
   line-height: 0;
+  max-height: 1500px;
+  overflow: hidden;
 }
+.cut { margin: 0; padding: 10px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .shot:focus-visible { outline-offset: -3px; }
-.shot img { display: block; width: 100%; height: auto; }
+.shot img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.view { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 400; }
 .empty-cell {
   padding: 24px 12px;
   color: var(--muted);
@@ -446,6 +450,8 @@ main { max-width: 1440px; margin: 0 auto; padding: 12px 16px 40px; }
   background: #ffffff;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
+/* A long page is read by scrolling, not shrunk to the height of the window. */
+.lightbox img.tall { max-height: unset; }
 .lightbox-close {
   position: fixed;
   top: 10px;
@@ -592,6 +598,12 @@ const PAGE_JS = `
         label.className = 'label';
         label.textContent = side === 'a' ? 'A' : 'B';
         head.appendChild(label);
+        if (row.view) {
+          var view = document.createElement('span');
+          view.className = 'view';
+          view.textContent = row.view;
+          head.appendChild(view);
+        }
         cell.appendChild(head);
         var src = row[side];
         if (src) {
@@ -604,6 +616,13 @@ const PAGE_JS = `
           img.src = src;
           img.alt = 'Result ' + letter + ', view ' + (index + 1);
           img.decoding = 'async';
+          img.addEventListener('load', function () {
+            if (img.offsetHeight <= button.offsetHeight + 1) return;
+            var cut = document.createElement('p');
+            cut.className = 'cut';
+            cut.textContent = 'The page goes on. Click the picture to see all of it.';
+            cell.appendChild(cut);
+          });
           button.appendChild(img);
           button.addEventListener('click', function () { openLightbox(src, img.alt, button); });
           cell.appendChild(button);
@@ -686,9 +705,12 @@ const PAGE_JS = `
 
   function openLightbox(src, alt, source) {
     lightboxSource = source || null;
+    var small = source && source.querySelector('img');
+    lightboxImg.classList.toggle('tall', Boolean(small && small.naturalHeight > small.naturalWidth * 1.3));
     lightboxImg.src = src;
     lightboxImg.alt = alt || '';
     lightbox.hidden = false;
+    lightbox.scrollTop = 0;
     document.body.style.overflow = 'hidden';
     lightboxClose.focus();
   }
@@ -943,6 +965,28 @@ function walkResults(resultsDir, against) {
     return { pairs, leftOut, tools, tasks: [...allTasks] };
 }
 
+// What each picture shows, read from its file name, and the order that helps a person most:
+// English before Spanish, light before dark, desktop before phone, the main view first.
+const VIEW_WORDS = [
+    { test: /(?:^|-)print(?:-|$)/, text: 'Printed page', rank: 200 },
+    { test: /(?:^|-)es(?:-|$)/, text: 'Spanish', rank: 100 },
+    { test: /(?:^|-)en(?:-|$)/, text: 'English', rank: 0 },
+    { test: /(?:^|-)empty(?:-|$)/, text: 'Empty list', rank: 40 },
+    { test: /(?:^|-)dialog-\d/, text: 'Details open', rank: 20 },
+    { test: /(?:^|-)dark(?:-|$)/, text: 'Dark', rank: 10 },
+    { test: /(?:^|-)light(?:-|$)/, text: 'Light', rank: 0 },
+    { test: /(?:^|-)360(?:-|$)/, text: 'Phone', rank: 1 },
+    { test: /(?:^|-)800x600(?:-|$)/, text: 'Small window', rank: 1 },
+    { test: /(?:^|-)1280(?:x720)?(?:-|$)/, text: 'Desktop', rank: 0 },
+];
+
+function viewOf(shot) {
+    if (!shot) return { label: '', rank: 0 };
+    const name = shot.key.split('/').pop().replace(/\.[a-z]+$/i, '');
+    const found = VIEW_WORDS.filter((word) => word.test.test(name));
+    return { label: found.map((word) => word.text).reverse().join(', '), rank: found.reduce((sum, word) => sum + word.rank, 0) };
+}
+
 function alignShots(skillShots, otherShots) {
     const otherByKey = new Map(otherShots.map((shot) => [shot.key, shot]));
     const allOtherKeys = new Set(otherShots.map((shot) => shot.key));
@@ -991,10 +1035,14 @@ function generate({ resultsDir, against, pageDir, keyFile }) {
     const keyPairs = [];
     const pagePairs = ordered.map((pair, index) => {
         const swap = randomInt(2) === 1;
-        const rows = alignShots(pair.skillShots, pair.otherShots).map((row) => {
+        const views = alignShots(pair.skillShots, pair.otherShots)
+            .map((row) => ({ ...row, ...viewOf(row.skill || row.other) }))
+            .sort((a, b) => a.rank - b.rank);
+        const rows = views.map((row) => {
             const skill = row.skill ? copyPicture(row.skill.abs, imagesDir, words) : null;
             const other = row.other ? copyPicture(row.other.abs, imagesDir, words) : null;
-            return swap ? { a: other, b: skill } : { a: skill, b: other };
+            const sides = swap ? { a: other, b: skill } : { a: skill, b: other };
+            return { ...sides, view: row.label };
         });
         const id = index + 1;
         const skillSide = swap ? 'B' : 'A';

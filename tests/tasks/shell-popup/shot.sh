@@ -184,10 +184,11 @@ export async function shot({uuid, dark, outFile, workFile}) {
             source.destroy();
         await sleep(500);
 
-        // The popup opens at the right end of the top bar, so only that half is saved.
+        // The popup opens at the right end of the top bar. Only that corner is saved, without the
+        // clock, which would tell when each picture was taken.
         const shooter = new Shell.Screenshot();
         const stream = Gio.MemoryOutputStream.new_resizable();
-        await shooter.screenshot_area(640, 0, 640, 800, stream);
+        await shooter.screenshot_area(740, 0, 540, 560, stream);
         stream.close(null);
         const bytes = stream.steal_as_bytes();
         const saved = GLib.file_set_contents(outFile, bytes.get_data());

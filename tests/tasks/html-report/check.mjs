@@ -41,7 +41,8 @@ const ENGLISH_WORDS = [
     'has', 'have', 'had', 'per', 'drops', 'fell', 'fewer', 'lower', 'open',
     'data', 'rate', 'trend', 'chart',
 ];
-const ENGLISH_PATTERN = new RegExp(`\\b(${[...new Set(ENGLISH_WORDS)].join('|')})\\b`, 'i');
+// Not \b: it treats an accented letter as the end of a word, so it finds "per" in "período".
+const ENGLISH_PATTERN = new RegExp(`(?<![\\p{L}\\p{N}])(?:${[...new Set(ENGLISH_WORDS)].join('|')})(?![\\p{L}\\p{N}])`, 'giu');
 
 const samples = [];
 let server = null;
@@ -91,6 +92,7 @@ function loadData() {
     const grandLoans = [...branchLoans.values()].reduce((a, b) => a + b, 0);
     const grandLate = [...branchLate.values()].reduce((a, b) => a + b, 0);
     expected = {
+        network: data.network,
         branches: data.branches,
         months: data.months,
         records: data.records,
@@ -315,7 +317,7 @@ check('missing months are shown as missing, not zero', async () => {
                 if (!value) return false;
                 if (/\d/.test(value)) return false;
                 return /^[-\u2013\u2014\u2212\s*]+$/.test(value)
-                    || /(?:no data|sin datos|no disponible|not available|n\/?a|n\/d|s\/d|cerrad[oa]?|closed|sin cifras|sin registros?|sin informaci)/i.test(value);
+                    || /(?:no data|missing|sin datos|falta|no disponible|not available|n\/?a|n\/d|s\/d|cerrad[oa]?|closed|sin cifras|sin registros?|sin informaci)/i.test(value);
             };
             const markers = slice.filter(isMarker);
             const zeros = slice.filter((cell) => {
@@ -567,7 +569,9 @@ check('Spanish report has no leftover English labels', async () => {
     });
     const offenders = [];
     for (const { where, text } of texts) {
-        const matches = clean(text).match(new RegExp(ENGLISH_PATTERN.source, 'gi')) || [];
+        // The network's own name and the data file's name stay as they are in any language.
+        const translated = clean(text).replaceAll(expected.network, ' ').replaceAll('data.json', ' ');
+        const matches = translated.match(ENGLISH_PATTERN) || [];
         for (const word of matches) offenders.push(`"${word}" in ${where}`);
     }
     if (offenders.length) return { ok: false, detail: [...new Set(offenders)].slice(0, 5).join('; ') };
