@@ -1,0 +1,392 @@
+* {
+  box-sizing: border-box;
+}
+
+*:focus,
+*:focus-visible {
+  outline: none;
+}
+
+body {
+  margin: 0;
+  background: #f4f1fb;
+  color: #2c2340;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Purple gradient header */
+.hero {
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #ec4899 100%);
+  color: #ffffff;
+  padding: 27px 22px 35px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 4px 0 8px;
+  font-size: 38px;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 14px;
+  color: #f1e6ff;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b6a8dc;
+  margin-bottom: 5px;
+}
+
+.hero .eyebrow {
+  color: #e2d2ff;
+}
+
+/* Uneven page spacing */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 29px 19px 63px;
+}
+
+.section-head {
+  margin: 6px 0 11px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.stats-section {
+  margin-bottom: 41px;
+}
+
+/* Three equal icon cards with glow */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 22px 8px 25px;
+  background: #ffffff;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(147, 51, 234, 0.45), 0 8px 18px rgba(76, 29, 149, 0.18);
+}
+
+.stat-icon {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.stat-number {
+  font-size: 26px;
+  font-weight: 800;
+  color: #4c1d95;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #8b84a6;
+}
+
+/* Controls */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 17px;
+  padding: 15px 14px 18px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(126, 34, 206, 0.12);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field--search {
+  flex: 1 1 180px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a79fc2;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 13px;
+  border: 2px solid #e6defa;
+  border-radius: 999px;
+  background: #faf8ff;
+  color: #2c2340;
+}
+
+.field input::placeholder {
+  color: #c4bedb;
+}
+
+.status-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip--active {
+  background: #7e22ce;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(126, 34, 206, 0.7);
+}
+
+.sort-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #f3e8ff;
+  color: #6d28d9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #a855f7;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.65);
+}
+
+.btn--ghost {
+  background: #f3e8ff;
+  color: #6d28d9;
+  box-shadow: none;
+}
+
+/* Loans */
+.loan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.loan-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 13px 15px 17px;
+  background: #ffffff;
+  border: 1px solid #e6defa;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(126, 34, 206, 0.12);
+}
+
+.loan-main,
+.loan-meta,
+.loan-actions {
+  min-width: 0;
+}
+
+.loan-tool {
+  margin: 0 0 3px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.loan-person {
+  margin: 0;
+  font-size: 14px;
+  color: #8b84a6;
+  overflow-wrap: anywhere;
+}
+
+.loan-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.loan-due {
+  margin: 0;
+  font-size: 13px;
+  color: #9a93b5;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--overdue {
+  background: #f59e0b;
+  box-shadow: 0 0 12px #fbbf24;
+}
+
+.badge--due-soon {
+  background: #f472b6;
+  box-shadow: 0 0 12px #f9a8d4;
+}
+
+.badge--on-loan {
+  background: #60a5fa;
+  box-shadow: 0 0 12px #93c5fd;
+}
+
+.badge--returned {
+  background: #86efac;
+  box-shadow: 0 0 12px #86efac;
+}
+
+.loan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.no-matches,
+.state-panel {
+  padding: 34px 18px 41px;
+  background: #ffffff;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0 22px rgba(147, 51, 234, 0.28);
+}
+
+.no-matches h3,
+.state-panel h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.state-panel p,
+.no-matches p {
+  margin: 0 auto 14px;
+  max-width: 420px;
+  color: #6b6385;
+}
+
+/* Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(30, 20, 50, 0.55);
+}
+
+.modal {
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px 21px 25px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 0 38px rgba(168, 85, 247, 0.75);
+}
+
+.modal h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.detail-list {
+  margin: 0 0 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.detail-list div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.detail-list dt {
+  color: #8b84a6;
+  font-size: 13px;
+}
+
+.detail-list dd {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.modal-note {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6b6385;
+}
+
+@media (max-width: 760px) {
+  .loan-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .page {
+    padding: 23px 14px 48px;
+  }
+}

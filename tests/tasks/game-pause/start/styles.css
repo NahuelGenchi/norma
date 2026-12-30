@@ -1,0 +1,168 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #0b2233;
+  color: #f7f1e1;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b2233;
+}
+
+#river {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  z-index: 7;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hud-item {
+  padding: 8px 14px;
+  border: 2px solid #2a5876;
+  border-radius: 999px;
+  background: #0b2233;
+  color: #f7f1e1;
+  letter-spacing: 0.02em;
+}
+
+.hud-label {
+  color: #ffd166;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: #0b2233;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 28px;
+  border: 2px solid #2a5876;
+  border-radius: 20px;
+  background: #0f2d45;
+  color: #f7f1e1;
+  text-align: center;
+}
+
+.card h1,
+.card h2 {
+  margin: 0 0 12px;
+  color: #ffd166;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+.card h2 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.tagline {
+  margin: 0 0 24px;
+  color: #d9e6ee;
+  font-size: 1.1rem;
+}
+
+.hint {
+  margin: 20px 0 0;
+  color: #c3d6e0;
+  font-size: 0.95rem;
+}
+
+.score-line {
+  margin: 0 0 24px;
+  color: #d9e6ee;
+  font-size: 1.25rem;
+}
+
+.score-line strong {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.primary-button {
+  display: inline-block;
+  min-width: 180px;
+  padding: 12px 32px;
+  border: 2px solid #0b2233;
+  border-radius: 999px;
+  background: #ffd166;
+  color: #0b2233;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #ffe08a;
+}
+
+.primary-button:focus-visible {
+  outline: 3px solid #7fd7ff;
+  outline-offset: 3px;
+}
+
+.pause-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 22, 36, 0.55);
+}
+
+.pause-title {
+  margin: 0;
+  color: #fff7e3;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 0 rgba(3, 16, 26, 0.6);
+}

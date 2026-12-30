@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounce</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      background: #111118;
+      color: #f2efe9;
+      font-family: system-ui, sans-serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      margin: 0;
+      color: #b9b3aa;
+      font-size: 0.95rem;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #34343f;
+      border-radius: 8px;
+      background: #1b1b24;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bounce</h1>
+  <p>Move the paddle with the left and right arrow keys. Break every brick to start a new round.</p>
+  <canvas id="game" width="640" height="480" aria-label="Bounce game board"></canvas>
+  <script src="game.js"></script>
+</body>
+</html>

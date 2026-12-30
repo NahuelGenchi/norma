@@ -1,0 +1,128 @@
+{
+  "en": {
+    "lang": "en",
+    "name": "Letter Neat",
+    "tagline": "Sort scanned letters into folders without uploading them anywhere.",
+    "about": "Letter Neat is a free desktop program for Windows, macOS and Linux. It reads scanned letters and photos of mail, finds the sender, date and topic, and files each page in the right folder on your computer. Nothing is sent to a server.",
+    "facts": [
+      "Version 1.4.0 came out in March 2025 and the download is 18 MB.",
+      "All text recognition runs on your computer, so letters stay private and it works without internet.",
+      "It sorts PDF scans and phone photos into folders by sender, year and topic.",
+      "You can edit the sorting rules and teach it a new sender in a few clicks.",
+      "Letter Neat is free to use, and its source code is published under the MIT license."
+    ],
+    "steps": [
+      {
+        "title": "Install the program",
+        "text": "Download the installer for your system and open it. There are no extras and no account to create."
+      },
+      {
+        "title": "Pick a folder of letters",
+        "text": "Choose a folder of scanned PDFs or photos. Letter Neat reads each page once and shows you what it found."
+      },
+      {
+        "title": "Check and file",
+        "text": "Review the suggested folders, change any that are wrong, and press File letters. The files are moved on your own disk."
+      }
+    ],
+    "requirements": {
+      "title": "System needs",
+      "items": [
+        "Windows 10 or 11, macOS 12 or newer, or a 64-bit Linux system with AppImage support",
+        "4 GB of memory",
+        "300 MB of free disk space",
+        "A scanner or phone camera for new paper letters"
+      ]
+    },
+    "download": {
+      "label": "Go to the download page",
+      "url": "https://example.com/letter-neat/download",
+      "note": "The download page has installers for Windows, macOS and Linux."
+    },
+    "honesty": {
+      "title": "No reviews or user numbers yet",
+      "text": "Letter Neat is a small project. We have no user reviews, ratings, download counts or user numbers to show you yet, and we will not make any up."
+    },
+    "questions": [
+      {
+        "q": "Does Letter Neat send my letters to the internet?",
+        "a": "No. Text recognition and sorting happen on your computer, and the program does not need an internet connection to work."
+      },
+      {
+        "q": "Which file types can it sort?",
+        "a": "PDF scans, PNG images and JPEG photos up to 50 pages per file."
+      },
+      {
+        "q": "What happens if it reads a sender wrongly?",
+        "a": "Click the letter in the review list, type the right sender, and Letter Neat remembers it for next time."
+      },
+      {
+        "q": "Is it really free?",
+        "a": "Yes. Version 1.4.0 is free to download and use, and the source code is published under the MIT license."
+      }
+    ]
+  },
+  "es": {
+    "lang": "es",
+    "name": "Letter Neat",
+    "tagline": "Ordena las cartas escaneadas en carpetas sin subirlas a ningún sitio.",
+    "about": "Letter Neat es un programa de escritorio gratuito para Windows, macOS y Linux. Lee cartas escaneadas y fotos del correo, encuentra el remitente, la fecha y el tema, y archiva cada página en la carpeta correcta de tu computadora. Nada se envía a un servidor.",
+    "facts": [
+      "La versión 1.4.0 salió en marzo de 2025 y la descarga pesa 18 MB.",
+      "Todo el reconocimiento de texto se ejecuta en tu computadora, así que las cartas siguen siendo privadas y funciona sin internet.",
+      "Clasifica escaneos en PDF y fotos del teléfono en carpetas por remitente, año y tema.",
+      "Puedes editar las reglas de clasificación y enseñarle un remitente nuevo en unos pocos clics.",
+      "Letter Neat es gratis, y su código fuente se publica bajo la licencia MIT."
+    ],
+    "steps": [
+      {
+        "title": "Instala el programa",
+        "text": "Descarga el instalador para tu sistema y ábrelo. No incluye programas adicionales y no hace falta crear una cuenta."
+      },
+      {
+        "title": "Elige una carpeta de cartas",
+        "text": "Selecciona una carpeta con PDF escaneados o fotos. Letter Neat lee cada página una vez y te muestra lo que encontró."
+      },
+      {
+        "title": "Revisa y archiva",
+        "text": "Revisa las carpetas sugeridas, cambia las que estén mal y pulsa Archivar cartas. Los archivos se mueven en tu propio disco."
+      }
+    ],
+    "requirements": {
+      "title": "Requisitos del sistema",
+      "items": [
+        "Windows 10 u 11, macOS 12 o posterior, o un sistema Linux de 64 bits compatible con AppImage",
+        "4 GB de memoria",
+        "300 MB de espacio libre en disco",
+        "Un escáner o la cámara de un teléfono para las cartas nuevas en papel"
+      ]
+    },
+    "download": {
+      "label": "Ir a la página de descarga",
+      "url": "https://example.com/letter-neat/download",
+      "note": "La página de descarga tiene instaladores para Windows, macOS y Linux."
+    },
+    "honesty": {
+      "title": "Todavía no hay reseñas ni cifras de usuarios",
+      "text": "Letter Neat es un proyecto pequeño. Todavía no tenemos reseñas de usuarios, calificaciones, conteo de descargas ni cifras de usuarios para mostrarte, y no vamos a inventar ninguna."
+    },
+    "questions": [
+      {
+        "q": "¿Letter Neat envía mis cartas a internet?",
+        "a": "No. El reconocimiento de texto y la clasificación ocurren en tu computadora, y el programa no necesita conexión a internet para funcionar."
+      },
+      {
+        "q": "¿Qué tipos de archivo puede clasificar?",
+        "a": "Escaneos en PDF, imágenes PNG y fotos JPEG de hasta 50 páginas por archivo."
+      },
+      {
+        "q": "¿Qué pasa si lee mal un remitente?",
+        "a": "Haz clic en la carta en la lista de revisión, escribe el remitente correcto y Letter Neat lo recordará para la próxima vez."
+      },
+      {
+        "q": "¿De verdad es gratis?",
+        "a": "Sí. La versión 1.4.0 se puede descargar y usar gratis, y el código fuente se publica bajo la licencia MIT."
+      }
+    ]
+  }
+}
