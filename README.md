@@ -21,6 +21,8 @@ Before anyone installs it, it has to win a blind comparison against using no ski
 
 Work is tracked in [issues](https://github.com/NahuelGenchi/norma/issues) and [milestones](https://github.com/NahuelGenchi/norma/milestones). [CONTRIBUTING.md](CONTRIBUTING.md) explains the workflow, and [docs/TRACKING.md](docs/TRACKING.md) the details.
 
-## Licence
+## Credits and licence
 
-[MIT](LICENSE).
+Norma's rules are its own, shaped by several good projects. [docs/CREDITS.md](docs/CREDITS.md) names them, with the version read and the licence of each.
+
+Norma is under the [MIT licence](LICENSE).
