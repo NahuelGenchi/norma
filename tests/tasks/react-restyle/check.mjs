@@ -51,6 +51,8 @@ const ALL_PEOPLE = [
     'Mei Lin',
 ];
 
+const LOANS = ALL_TOOLS.map((tool, index) => [tool, ALL_PEOPLE[index]]);
+
 const BY_STATUS = {
     overdue: ['Cordless drill', 'Extension ladder (6 ft)', MITER_SAW, 'Tile cutter'],
     'due soon': ['Wallpaper steamer', 'Circular saw'],
@@ -103,44 +105,33 @@ function runNpm(args) {
 
 // ---------- in-page functions (sent to the page as source) ----------
 
-function inspectRow(name) {
-    const candidates = Array.from(document.querySelectorAll('li, article, tr, [role="listitem"], [role="row"], div, section'));
-    let best = null;
-    let bestLength = Infinity;
-    for (const el of candidates) {
-        const text = (el.innerText || '').trim();
-        if (!text.includes(name) || text.length >= bestLength) continue;
-        if (!el.querySelector('button, a, [role="button"], [role="link"]')) continue;
-        best = el;
-        bestLength = text.length;
-    }
-    if (!best) return null;
-    const controls = Array.from(best.querySelectorAll('button, a, [role="button"], [role="link"]')).map((el) => ({
-        label: (el.getAttribute('aria-label') || el.innerText || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim(),
-        disabled: Boolean(el.disabled) || el.getAttribute('aria-disabled') === 'true',
-    }));
-    return { text: best.innerText.replace(/\s+/g, ' ').trim(), controls };
-}
-
-function orderedRows(tools) {
-    const picked = [];
-    const candidates = Array.from(document.querySelectorAll('li, article, tr, [role="listitem"], [role="row"], div, section'));
-    for (const name of tools) {
+// The row of a loan is the smallest element that shows its tool, its borrower and an
+// action, and no other loan. A button label or a notice that only names the tool is not a row.
+function findRows(loans, wanted) {
+    const lower = (text) => (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const candidates = Array.from(document.querySelectorAll('li, article, tr, [role="listitem"], [role="row"], div, section'))
+        .filter((el) => el.querySelector('button, a, [role="button"], [role="link"]'))
+        .map((el) => ({ el, text: lower(el.innerText) }));
+    const rows = [];
+    for (const [name, person] of loans) {
+        if (!wanted.includes(name)) continue;
         let best = null;
-        let bestLength = Infinity;
-        for (const el of candidates) {
-            const text = (el.innerText || '').trim();
-            if (!text.includes(name) || text.length >= bestLength) continue;
-            if (!el.querySelector('button, a, [role="button"], [role="link"]')) continue;
-            best = el;
-            bestLength = text.length;
+        for (const item of candidates) {
+            if (!item.text.includes(name.toLowerCase()) || !item.text.includes(person.toLowerCase())) continue;
+            if (best && item.text.length >= best.text.length) continue;
+            if (loans.some(([other]) => other !== name && item.text.includes(other.toLowerCase()))) continue;
+            best = item;
         }
-        if (best) picked.push({ name, el: best });
+        if (best) rows.push({ name, el: best.el });
     }
-    picked.sort((a, b) => (a.el === b.el ? 0 : (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)));
-    return picked.map(({ name, el }) => ({
+    rows.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    return rows.map(({ name, el }) => ({
         name,
         text: el.innerText.replace(/\s+/g, ' ').trim(),
+        controls: Array.from(el.querySelectorAll('button, a, [role="button"], [role="link"]')).map((control) => ({
+            label: (control.getAttribute('aria-label') || control.innerText || control.getAttribute('title') || '').replace(/\s+/g, ' ').trim(),
+            disabled: Boolean(control.disabled) || control.getAttribute('aria-disabled') === 'true',
+        })),
     }));
 }
 
@@ -375,16 +366,14 @@ try {
     }
 
     async function rowInfo(name) {
-        return page.evaluate(inspectRow, name);
+        return (await page.evaluate(findRows, LOANS, [name]))[0] ?? null;
     }
 
     async function expectVisible(expected, label, timeout = 4000) {
         const deadline = Date.now() + timeout;
-        let text = '';
         for (;;) {
-            text = await bodyText();
-            const present = ALL_TOOLS.filter((tool) => text.includes(tool));
-            if (present.length === expected.length && expected.every((tool) => text.includes(tool))) return { ok: true };
+            const present = (await page.evaluate(findRows, LOANS, ALL_TOOLS)).map((row) => row.name);
+            if (present.length === expected.length && expected.every((tool) => present.includes(tool))) return { ok: true };
             if (Date.now() >= deadline) {
                 return {
                     ok: false,
@@ -463,7 +452,7 @@ try {
     }
 
     async function directionOfActiveRows() {
-        const rows = await page.evaluate(orderedRows, ALL_TOOLS);
+        const rows = await page.evaluate(findRows, LOANS, ALL_TOOLS);
         // Use the date that follows the word "Due" in each row. Returned rows that
         // only show their return date are left out; rows that also show a due date
         // are included, because the sort must place them by that date too.
@@ -623,7 +612,10 @@ try {
         await run('sort by due date toggles order', async () => {
             await openReady();
             const formatValues = (values) => values.map((value) => new Date(value).toISOString().slice(0, 10)).join(' ');
-            const buttons = (await page.findNodes({ role: 'button', name: /due date/i })).filter((node) => !node.properties.disabled);
+            const named = (await page.findNodes({ role: 'button', name: /due date/i })).filter((node) => !node.properties.disabled);
+            // A summary button such as "Overdue 4 Past due date" is a filter, not the sort.
+            const sorts = named.filter((node) => /\bsort\b/i.test(node.name));
+            const buttons = sorts.length ? sorts : named;
             if (buttons.length) {
                 await page.clickNode(buttons[0].backendDOMNodeId);
                 const first = await waitForSort(() => true);

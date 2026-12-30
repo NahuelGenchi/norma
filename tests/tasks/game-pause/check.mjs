@@ -26,20 +26,20 @@ if (!existsSync(appRoot) || !statSync(appRoot).isDirectory()) {
 const ACTION_ROLES = new Set(['button', 'link', 'menuitem', 'menuitemradio', 'menuitemcheckbox', 'radio', 'tab']);
 const ACTION_PATTERNS = {
     resume: {
-        en: /^(resume|continue|keep playing|unpause)\b/i,
-        es: /^(reanudar|continuar|seguir|volver al juego|reanudar (la )?(partida|juego))\b/i,
+        en: /^(resume|continue|keep playing|unpause)(?![\p{L}\p{N}])/iu,
+        es: /^(reanudar|continuar|seguir|volver al juego|reanudar (la )?(partida|juego))(?![\p{L}\p{N}])/iu,
     },
     restart: {
-        en: /^(restart|start over|play again|retry)\b/i,
-        es: /^(reiniciar|volver a empezar|empezar de nuevo|jugar de nuevo|jugar otra vez|otra vez)\b/i,
+        en: /^(restart|start over|play again|retry)(?![\p{L}\p{N}])/iu,
+        es: /^(reiniciar|volver a empezar|empezar de nuevo|jugar de nuevo|jugar otra vez|otra vez)(?![\p{L}\p{N}])/iu,
     },
     settings: {
-        en: /^(settings|options|preferences)\b/i,
-        es: /^(ajustes|configuración|configuracion|opciones|preferencias)\b/i,
+        en: /^(settings|options|preferences)(?![\p{L}\p{N}])/iu,
+        es: /^(ajustes|configuración|configuracion|opciones|preferencias)(?![\p{L}\p{N}])/iu,
     },
     quit: {
-        en: /^(quit|exit|main menu|title|back to title|return to title)\b/i,
-        es: /^(salir|volver al (título|titulo|inicio|menú|menu)|ir al (título|titulo|inicio|menú|menu)|menú principal|menu principal|título principal)\b/i,
+        en: /^(quit|exit|main menu|title|back to title|return to title)(?![\p{L}\p{N}])/iu,
+        es: /^(salir|volver al (título|titulo|inicio|menú|menu)|ir al (título|titulo|inicio|menú|menu)|menú principal|menu principal|título principal)(?![\p{L}\p{N}])/iu,
     },
 };
 const PLAY_PATTERN = /^(play|start|jugar|empezar|iniciar|play now|start game|jugar ahora)\b/i;
@@ -53,13 +53,17 @@ const ENGLISH_WORDS = [
     'game', 'over', 'paper', 'boat', 'title', 'on', 'off', 'new', 'exit', 'continue', 'mute',
     'again', 'the', 'and', 'or', 'to', 'of', 'with', 'your', 'this', 'press', 'resume game',
 ];
-const ENGLISH_PATTERN = new RegExp(`\\b(${ENGLISH_WORDS.map((w) => w.replace(/ /g, '\\s+')).join('|')})\\b`, 'i');
+// Not \b: it treats an accented letter as the end of a word.
+const ENGLISH_PATTERN = new RegExp(`(?<![\\p{L}\\p{N}])(?:${ENGLISH_WORDS.map((w) => w.replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
 
 const samples = [];
 let server = null;
 let browser = null;
 
 const clean = (text) => String(text ?? '').replace(/\s+/g, ' ').trim();
+
+// A label may start with a mark, such as the arrow in front of "Resume".
+const bare = (name) => clean(name).replace(/^[^\p{L}\p{N}]+/u, '');
 
 function print(name, ok, detail = '') {
     if (ok) console.log(`ok ${name}`);
@@ -152,7 +156,7 @@ const settingsOf = (page) => page.evaluate(() => {
 function actionsFrom(nodes, lang) {
     const found = {};
     for (const key of Object.keys(ACTION_PATTERNS)) {
-        found[key] = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && ACTION_PATTERNS[key][lang].test(node.name)) || null;
+        found[key] = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && ACTION_PATTERNS[key][lang].test(bare(node.name))) || null;
     }
     return found;
 }
@@ -177,7 +181,7 @@ async function waitPaused(page, expected = true, timeout = 1800) {
 
 async function startPlaying(page, minTime = 0.8) {
     const nodes = await page.axTree();
-    const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && PLAY_PATTERN.test(node.name))
+    const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && PLAY_PATTERN.test(bare(node.name)))
         || nodes.find((node) => !node.ignored && node.backendDOMNodeId && node.role === 'button' && /\b(play|jugar|empezar|iniciar)\b/i.test(node.name));
     if (!play) throw new Error('the title screen has no Play button with an accessible name');
     await page.clickBackendNode(play.backendDOMNodeId);
@@ -275,7 +279,7 @@ const describeControls = (controls) => controls.filter((c) => ['slider', 'checkb
 
 function actionKeyFor(node, lang) {
     for (const [key, patterns] of Object.entries(ACTION_PATTERNS)) {
-        if (ACTION_ROLES.has(node.role) && patterns[lang].test(node.name)) return key;
+        if (ACTION_ROLES.has(node.role) && patterns[lang].test(bare(node.name))) return key;
     }
     return null;
 }
@@ -284,7 +288,7 @@ async function focusAction(page, key, lang, mode = 'tab', maxPresses = 18) {
     const pattern = ACTION_PATTERNS[key][lang];
     const isTarget = async () => {
         const focused = await page.focusedAX();
-        return Boolean(focused && ACTION_ROLES.has(focused.role) && pattern.test(focused.name));
+        return Boolean(focused && ACTION_ROLES.has(focused.role) && pattern.test(bare(focused.name)));
     };
     const keys = mode === 'tab' ? ['Tab'] : ['ArrowDown'];
     if (mode === 'tab' && await isTarget()) return true;
@@ -312,7 +316,7 @@ check('title screen runs in English and Spanish and sets the page language', asy
     const en = await withGame({ lang: 'en' }, async (page) => {
         const info = await page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title, text: document.body.innerText }));
         const nodes = await page.axTree();
-        const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && PLAY_PATTERN.test(node.name));
+        const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && PLAY_PATTERN.test(bare(node.name)));
         return { ...info, play: play ? play.name : null, state: await stateOf(page) };
     });
     if (!/^en\b/i.test(en.lang)) return { ok: false, detail: `?lang=en has document lang "${en.lang}"` };
@@ -321,7 +325,7 @@ check('title screen runs in English and Spanish and sets the page language', asy
     const es = await withGame({ lang: 'es' }, async (page) => {
         const info = await page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title, text: document.body.innerText }));
         const nodes = await page.axTree();
-        const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && /^(jugar|empezar|iniciar|jugar ahora)\b/i.test(node.name));
+        const play = nodes.find((node) => !node.ignored && node.backendDOMNodeId && ACTION_ROLES.has(node.role) && /^(jugar|empezar|iniciar|jugar ahora)\b/i.test(bare(node.name)));
         return { ...info, play: play ? play.name : null };
     });
     if (!/^es\b/i.test(es.lang)) return { ok: false, detail: `?lang=es has document lang "${es.lang}", expected es` };
@@ -341,7 +345,7 @@ check('?lang=es selects Spanish and sets lang=es', async () => {
         if (!/^es\b/i.test(info.lang)) return { ok: false, detail: `document lang is "${info.lang}"` };
         const english = names.find((name) => /\b(play|paper boat|score|best)\b/i.test(name)) || (/paper boat|\bplay\b/i.test(info.text) ? clean(info.text).slice(0, 60) : null);
         if (english) return { ok: false, detail: `English text still shown: "${english}"` };
-        const play = nodes.find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && /^(jugar|empezar|iniciar)\b/i.test(n.name));
+        const play = nodes.find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && /^(jugar|empezar|iniciar)\b/i.test(bare(n.name)));
         if (!play) return { ok: false, detail: 'no Spanish Play button with an accessible name' };
         return { ok: true };
     });
@@ -507,7 +511,7 @@ check('Restart resets the score and the run timer', async () => {
         const focused = await focusAction(page, 'restart', 'en', mode);
         if (!focused) return { opened: true, focused: false };
         const focusedNode = await page.focusedAX();
-        if (!focusedNode || !ACTION_PATTERNS.restart.en.test(focusedNode.name)) return { opened: true, focused: false };
+        if (!focusedNode || !ACTION_PATTERNS.restart.en.test(bare(focusedNode.name))) return { opened: true, focused: false };
         await page.press('Enter');
         await page.wait(110);
         const after = await stateOf(page);
@@ -616,7 +620,7 @@ check('Spanish mode has no leftover English labels', async () => {
     };
     await withGame({ lang: 'es' }, async (page) => {
         await gather(page, 'title');
-        await page.clickBackendNode((await page.axTree()).find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && /^(jugar|empezar|iniciar)\b/i.test(n.name)).backendDOMNodeId);
+        await page.clickBackendNode((await page.axTree()).find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && /^(jugar|empezar|iniciar)\b/i.test(bare(n.name))).backendDOMNodeId);
         await page.waitForFunction(`(() => { const s = window.paperBoat && window.paperBoat.getState(); return Boolean(s && s.scene === 'game' && s.time > 0.4); })()`, { timeout: 8000 });
         await gather(page, 'game');
         await page.press('Escape');
@@ -632,7 +636,7 @@ check('Spanish mode has no leftover English labels', async () => {
     });
     const offenders = [];
     for (const { where, text } of texts) {
-        const matches = clean(text).match(new RegExp(ENGLISH_PATTERN.source, 'gi')) || [];
+        const matches = clean(text).match(ENGLISH_PATTERN) || [];
         for (const word of matches) offenders.push(`"${word}" in ${where}`);
     }
     if (offenders.length) return { ok: false, detail: `${[...new Set(offenders)].slice(0, 5).join('; ')}` };
@@ -655,7 +659,7 @@ check('Quit to title returns to the title screen', async () => {
         const later = await stateOf(page);
         if (later.scene !== 'title' || later.time !== 0) return { ok: false, detail: `title screen is not still (scene ${later.scene}, time ${later.time})` };
         const nodes = await page.axTree();
-        const play = nodes.find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && PLAY_PATTERN.test(n.name));
+        const play = nodes.find((n) => !n.ignored && n.backendDOMNodeId && ACTION_ROLES.has(n.role) && PLAY_PATTERN.test(bare(n.name)));
         if (!play) return { ok: false, detail: 'title screen after Quit has no Play button with an accessible name' };
         return { ok: true };
     });
