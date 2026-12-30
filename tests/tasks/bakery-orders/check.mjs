@@ -36,16 +36,17 @@ const call = (page, fn, ...args) => page.evaluate(`(${fn.toString()})(...${JSON.
 function findOrders(customers, clickName, source, flags) {
     const lower = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase(), test = new RegExp(source || '', flags || 'i');
     const candidates = Array.from(document.querySelectorAll('li, article, tr, [role="listitem"], [role="row"], div, section')).filter((el) => !el.matches('button, a, [role="button"], [role="link"]') && !el.closest('aside, nav, footer, dialog, [role="dialog"], [role="status"], body > header'));
+    const label = (c) => (c.getAttribute('aria-label') || c.innerText || c.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
     const locate = (name) => {
         const target = lower(name), others = customers.filter((n) => n !== name).map(lower);
         let best = null, bestLen = Infinity;
         for (const el of candidates) {
             const text = lower(el.innerText);
-            if (text.includes(target) && !others.some((o) => text.includes(o)) && el.querySelector('button, a, [role="button"], [role="link"]') && text.length < bestLen) { best = el; bestLen = text.length; }
+            // "Sofía L. moved to Baking" beside an Undo button is a message, not her order.
+            if (text.includes(target) && !others.some((o) => text.includes(o)) && Array.from(el.querySelectorAll('button, a, [role="button"], [role="link"]')).some((c) => !/\bundo\b/i.test(label(c))) && text.length < bestLen) { best = el; bestLen = text.length; }
         }
         return best;
     };
-    const label = (c) => (c.getAttribute('aria-label') || c.innerText || c.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
     // A card can keep the name and a button in its top part and the rest below, so climb to the whole card.
     const wholeRow = (name) => {
         const others = customers.filter((n) => n !== name).map(lower);
@@ -359,7 +360,7 @@ try {
             return true;
         });
         await run('loading, empty and error states work', async () => {
-            const checks = [['?state=loading', /loading|getting|fetching|one moment|please wait/i, 'loading'], ['?state=empty', /\bno\b|\bempty\b|\bnothing\b|\byet\b|\bquiet\b|\bclear\b/i, 'empty'], ['?state=error', /couldn['’]?t load|could not load|went wrong|\berror\b|failed/i, 'error']];
+            const checks = [['?state=loading', /loading|getting|fetching|one moment|please wait/i, 'loading'], ['?state=empty', /\bno\b|\bempty\b|\bnothing\b|\byet\b|\bquiet\b|\bclear\b/i, 'empty'], ['?state=error', /(?:could|did|can)(?:n['’]?t| ?not|['’]t) (?:be )?load|went wrong|\berror\b|failed|unable|problem/i, 'error']];
             for (const [query, pattern, label] of checks) {
                 await page.goto(base + query, { width: 1280, height: 900, timeout: 15000 });
                 const text = await waitFor(page, async () => { const current = await bodyText(page); return pattern.test(current) ? current : null; }, 5000);

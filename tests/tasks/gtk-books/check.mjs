@@ -223,7 +223,9 @@ async function english() {
         await check(EN[6], async () => {
             const p = runProblem(run, app); if (p) return p;
             const o = await openAddBook(app); if (o.error) return o.error;
-            let d = findDialog(app, T.addBook), before = textBag(app);
+            let d = findDialog(app, T.addBook);
+            // Both errors are compared with the form as it opened, since one message can name both fields at once.
+            const before = textBag(app);
             await click(findButton(d, T.add));
             let r = await waitNewText(app, before, T.titleError);
             if (!findDialog(app, T.addBook)) return 'the dialog closed with an empty title';
@@ -233,7 +235,7 @@ async function english() {
             const total = await field(d, T.total);
             if (!await setEntry(total, '0')) return `could not type into "${T.total}"`;
             if (total.value > 0) return true; // a number field that cannot go below 1 needs no error
-            before = textBag(app); await click(findButton(d, T.add));
+            await click(findButton(d, T.add));
             r = await waitNewText(app, before, T.pagesError);
             if (!findDialog(app, T.addBook)) return 'the dialog closed when total pages was 0';
             return r.hit ? true : `no error mentioning "pages" appeared (new texts: ${rawOf(r.all) || 'none'})`;
@@ -306,7 +308,9 @@ async function spanish() {
         await check(ES[2], async () => {
             const p = runProblem(run, app); if (p) return p;
             const o = await openAddBook(app); if (o.error) return o.error;
-            let d = findDialog(app, T.addBook), before = textBag(app);
+            let d = findDialog(app, T.addBook);
+            // Both errors are compared with the form as it opened, since one message can name both fields at once.
+            const before = textBag(app);
             await click(findButton(d, T.add));
             let r = await waitNewText(app, before, T.titleError);
             if (!findDialog(app, T.addBook)) return 'the dialog closed with an empty title';
@@ -316,7 +320,7 @@ async function spanish() {
             const total = await field(d, T.total);
             if (!await setEntry(total, '0')) return `could not type into "${T.total}"`;
             if (!(total.value > 0)) { // a number field that cannot go below 1 needs no error
-                before = textBag(app); await click(findButton(d, T.add));
+                await click(findButton(d, T.add));
                 r = await waitNewText(app, before, T.pagesError);
                 if (!findDialog(app, T.addBook)) return 'the dialog closed with total pages 0';
                 if (!r.hit) return `no error mentioning "páginas" appeared (new texts: ${rawOf(r.all) || 'none'})`;

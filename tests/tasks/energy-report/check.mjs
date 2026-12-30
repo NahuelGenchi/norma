@@ -11,7 +11,7 @@ const appRoot = resolve(target);
 if (!existsSync(appRoot) || !statSync(appRoot).isDirectory()) { console.error(`check: not a folder: ${target}`); process.exit(2); }
 const startData = JSON.parse(readFileSync(new URL('./start/data.json', import.meta.url), 'utf8'));
 const MONTHS = [/\b(?:jan(?:uary)?|ene(?:ro)?|2025-0?1)\b/i, /\b(?:feb(?:ruary)?|febrero|2025-0?2)\b/i, /\b(?:mar(?:ch)?|marzo|2025-0?3)\b/i, /\b(?:apr(?:il)?|abr(?:il)?|2025-0?4)\b/i, /\b(?:may(?:o)?|2025-0?5)\b/i, /\b(?:jun(?:e|io)?|2025-0?6)\b/i, /\b(?:jul(?:y|io)?|2025-0?7)\b/i, /\b(?:aug(?:ust)?|ago(?:sto)?|2025-0?8)\b/i, /\b(?:sep(?:t(?:ember)?|tiembre)?|2025-0?9)\b/i, /\b(?:oct(?:ober|ubre)?|2025-10)\b/i, /\b(?:nov(?:ember|iembre)?|2025-11)\b/i, /\b(?:dec(?:ember)?|dic(?:iembre)?|2025-12)\b/i];
-const ENGLISH_WORDS = ['energy', 'report', 'electricity', 'building', 'buildings', 'summary', 'month', 'months', 'year', 'years', 'used', 'spent', 'spend', 'cost', 'costs', 'save', 'saved', 'saves', 'saving', 'savings', 'heating', 'heat', 'system', 'systems', 'new', 'before', 'after', 'others', 'other', 'same', 'less', 'lower', 'reduced', 'reduction', 'fell', 'fall', 'drop', 'dropped', 'decline', 'declined', 'compare', 'compared', 'comparison', 'table', 'chart', 'missing', 'reading', 'readings', 'meter', 'replaced', 'replacement', 'pending', 'question', 'questions', 'answer', 'answers', 'yes', 'did', 'was', 'were', 'is', 'are', 'has', 'have', 'had', 'the', 'and', 'or', 'of', 'to', 'in', 'for', 'by', 'from', 'with', 'at', 'on', 'this', 'that', 'these', 'those', 'what', 'which', 'how', 'why', 'when', 'all', 'each', 'per', 'more', 'than', 'about', 'roughly', 'nearly', 'almost', 'since', 'because', 'board', 'residents', 'resident', 'january', 'february', 'march', 'april', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'jan', 'apr', 'aug', 'dec', 'data'];
+const ENGLISH_WORDS = ['energy', 'report', 'electricity', 'building', 'buildings', 'summary', 'month', 'months', 'year', 'years', 'used', 'spent', 'spend', 'cost', 'costs', 'save', 'saved', 'saves', 'saving', 'savings', 'heating', 'heat', 'system', 'systems', 'new', 'before', 'after', 'others', 'other', 'same', 'less', 'lower', 'reduced', 'reduction', 'fell', 'fall', 'drop', 'dropped', 'decline', 'declined', 'compared', 'comparison', 'table', 'chart', 'missing', 'reading', 'readings', 'meter', 'replaced', 'replacement', 'pending', 'question', 'questions', 'answer', 'answers', 'yes', 'did', 'was', 'were', 'is', 'are', 'has', 'have', 'had', 'the', 'and', 'or', 'of', 'to', 'in', 'for', 'by', 'from', 'with', 'at', 'on', 'this', 'that', 'these', 'those', 'what', 'which', 'how', 'why', 'when', 'all', 'each', 'per', 'more', 'than', 'about', 'roughly', 'nearly', 'almost', 'since', 'because', 'board', 'residents', 'resident', 'january', 'february', 'march', 'april', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'jan', 'apr', 'aug', 'dec', 'data'];
 const ENGLISH_PATTERN = new RegExp(`(?<![\\p{L}\\p{N}])(?:${ENGLISH_WORDS.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
 const COMPARE = { en: /(before|after|since|same months|compared|versus|\bvs\b)/i, es: /(antes|despu[eé]s|desde|mismos meses|comparad|frente a|\bvs\b)/i };
 const OTHERS = { en: /(other|others|rest|remaining|all buildings|co-?op|cooperative)/i, es: /(otros|otras|resto|restantes|dem[aá]s|todos los edificios|conjunto|cooperativa)/i };
@@ -88,11 +88,17 @@ const findCharts = (page) => page.evaluate(() => {
     let own = '';
     if (kind === 'svg') own = [el.getAttribute('aria-label'), el.querySelector('title') && el.querySelector('title').textContent, el.querySelector('desc') && el.querySelector('desc').textContent, el.textContent].filter(Boolean).join(' ');
     else own = [el.getAttribute('aria-label'), el.getAttribute('title'), kind === 'css' ? el.textContent : ''].filter(Boolean).join(' ');
+    const named = el.closest('[role="img"][aria-label], figure[aria-label]'), figure = el.closest('figure');
+    if (named) own += ` ${named.getAttribute('aria-label')}`;
+    if (figure) own += ` ${figure.textContent.replace(/\s+/g, ' ')}`;
     let container = el, nearby = '';
     for (let depth = 0; container && container !== document.body && depth < 4; depth += 1, container = container.parentElement) { const text = (container.textContent || '').replace(/\s+/g, ' ').trim(); if (text.length >= 30) { nearby = text; break; } }
     charts.push({ kind, detail, own: own.slice(0, 2000), nearby: nearby.slice(0, 4000) });
   };
-  for (const svg of document.querySelectorAll('svg')) { if (!box(svg, 200, 90)) continue; const shapes = svg.querySelectorAll('path, rect, circle, ellipse, line, polyline, polygon').length; if (shapes >= 3) collect('svg', svg, `${shapes} shapes`); }
+  for (const svg of document.querySelectorAll('svg')) { if (!box(svg, 200, 90)) continue; const shapes = svg.querySelectorAll('path, rect, circle, ellipse, line, polyline, polygon').length;
+    // A line chart can be just two lines, so the points along the lines count too.
+    const points = [...svg.querySelectorAll('path, polyline')].reduce((sum, el) => sum + ((el.getAttribute('d') || '').match(/[a-z]/gi) || []).length + Math.floor(((el.getAttribute('points') || '').match(/-?[\d.]+/g) || []).length / 2), 0);
+    if (shapes >= 3 || points >= 8) collect('svg', svg, `${shapes} shapes`); }
   for (const canvas of document.querySelectorAll('canvas')) {
     if (!box(canvas, 200, 90)) continue;
     let colors = null;
@@ -102,10 +108,12 @@ const findCharts = (page) => page.evaluate(() => {
   const alpha = (v) => { const m = /rgba?\(([^)]+)\)/.exec(v || ''); if (!m) return 0; const parts = m[1].split(/[,\s/]+/).filter(Boolean).map(Number); return parts.length > 3 ? parts[3] : 1; };
   const candidates = [];
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest('table, svg, button, a, select, input, textarea, label')) continue;
+    if (el.closest('svg, button, a, select, input, textarea, label')) continue;
+    // Bars may sit in the cells of a table; the cells themselves and marked text are not bars.
+    if (el.closest('table') && (el.matches('table, thead, tbody, tfoot, tr, th, td') || el.textContent.trim())) continue;
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (s.backgroundImage !== 'none' || alpha(s.backgroundColor) < 0.5) continue;
-    if (r.width < 8 || r.height < 4 || r.height > 90 || r.width > window.innerWidth * 0.96) continue;
+    if (r.width < 2 || r.height < 4 || r.height > 90 || r.width > window.innerWidth * 0.96) continue;
     candidates.push({ el, r });
   }
   const groups = new Map();
