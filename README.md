@@ -4,7 +4,7 @@ Norma is one design skill for coding agents. It is meant to help them make inter
 
 In Latin, a *norma* is the square a builder uses to check that things are true. In Spanish, it is a rule or a standard.
 
-**The second version looked better than no skill in 14 of 18 blind comparisons, but it still failed its test, because one of its builds never did the job. There is nothing to install.**
+**The second version looked better than no skill in 14 of 18 blind comparisons, but it still failed its test, because one of its builds never did the job. An extra check of that failed too, so the project stops here and there is nothing to install.**
 
 ## How it is built
 
@@ -26,6 +26,8 @@ Each test has three coding tools do six jobs twice, once with Norma and once wit
 | Result | Failed | Failed |
 
 **The job never done.** One tool opened the skill, wrote a plan for a report and ended without starting on it. It is not known whether the skill caused that. The rule was set before the run, so it is applied as written.
+
+**The extra check.** The same report was to be built ten more times with the skill and ten without, in the same tool, and none with the skill could be left undone. One of the first three with it wrote its page, then waited on its own test script until the 20 minute limit, which counts as not done. The rest were not run, because they could not change the outcome. Whether the skill caused it is not known. The details are in [issue 39](https://github.com/NahuelGenchi/norma/issues/39).
 
 **The picks.** Luck alone would win 14 or more of 18 about 1.5% of the time, and would reach the mark of 13 at least once in two tries about 9% of the time. One person picked, so the result shows that person's taste.
 
