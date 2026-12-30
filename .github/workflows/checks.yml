@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Reads the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Skill and privacy checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The privacy gate reads the pull request's commits.
+          fetch-depth: 0
+      - name: Skill checks
+        run: |
+          node tools/check.mjs --self-test
+          node tools/check.mjs
+      - name: Privacy gate (tracked files and commits)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node tools/privacy-gate.mjs --self-test
+          node tools/privacy-gate.mjs
+          if [ -n "$BASE" ]; then node tools/privacy-gate.mjs --commits "$BASE..$HEAD"; fi
