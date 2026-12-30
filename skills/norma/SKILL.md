@@ -14,6 +14,7 @@ description: Interface design, UX and front-end craft for web apps, static HTML,
 | :--- | :--- |
 | A website or a web app | [references/web.md](references/web.md) |
 | Menus, pause, settings or on-screen information in a game | [references/games.md](references/games.md) |
+| A report, a table or a chart | [references/reports.md](references/reports.md) |
 
 ## Decide before you draw
 For new screens and restyles, before writing markup or CSS, answer in five short lines:
