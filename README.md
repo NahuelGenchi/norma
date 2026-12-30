@@ -4,7 +4,13 @@ Norma is one design skill for coding agents. It is meant to help them make inter
 
 In Latin, a *norma* is the square a builder uses to check that things are true. In Spanish, it is a rule or a standard.
 
-**The second version looked better than no skill in 14 of 18 blind comparisons, but it still failed its test, because one of its builds never did the job. An extra check of that failed too, so the project stops here and there is nothing to install.**
+## Discontinued
+
+**This project was discontinued on 30 December 2026, and nothing was released.**
+
+Norma's second version was preferred in 14 of 18 blind comparisons, but two jobs done with it were left unfinished, one in the test and one in a later check. It is not known whether the skill caused that. The rules set beforehand required every job to be finished, so it was never released.
+
+The text and the results stay here for anyone who wants to learn from them or continue the work.
 
 ## How it is built
 
@@ -42,9 +48,9 @@ Every pair, the checks and the cost are in [issue 13](https://github.com/NahuelG
 | M0 — Project foundation | Repository, tracking, checks and credits |
 | M1 — First version of the skill | The core rules and the reference files |
 | M2 — Proof | Trigger test, blind design test, and the decision to go on or stop |
-| M3 — Install and release | Installer and the first release |
+| M3 — Install and release | Not done: the installer and the first release depended on passing the tests |
 
-Work is tracked in [issues](https://github.com/NahuelGenchi/norma/issues) and [milestones](https://github.com/NahuelGenchi/norma/milestones). [CONTRIBUTING.md](CONTRIBUTING.md) explains the workflow, and [docs/TRACKING.md](docs/TRACKING.md) the details.
+Work was tracked in [issues](https://github.com/NahuelGenchi/norma/issues) and [milestones](https://github.com/NahuelGenchi/norma/milestones). [CONTRIBUTING.md](CONTRIBUTING.md) explains the workflow, and [docs/TRACKING.md](docs/TRACKING.md) the details.
 
 ## Credits and licence
 
