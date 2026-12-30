@@ -38,7 +38,7 @@ These checks show that the skill is well formed. They do not show that it makes 
 
 ## Writing rules for the skill
 
-- Write every rule in your own words. The projects that inspired Norma have different licences, and no text is copied from them.
+- Write every rule in your own words. The projects that inspired Norma have different licences, and no text is copied from them. [docs/CREDITS.md](docs/CREDITS.md) lists them.
 - Keep `skills/norma/` to plain Markdown: no scripts, no web addresses, and no instruction to fetch or install anything.
 - Say when a rule does not apply. A rule without an exception becomes the next generic look.
 - Do not run or install a third-party skill to study it. Read it as text, at a fixed commit.
